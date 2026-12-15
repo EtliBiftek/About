@@ -1,0 +1,32 @@
+name: Sync CS2 settings
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/sync.mjs', '.github/workflows/settings.yml']
+
+permissions:
+  contents: write
+concurrency: settings-sync
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read public profile
+        run: |
+          curl -fsSL --max-time 30 --retry 2 'https://settings.gg/user/1529450159/cs2?hl=en' -o "$RUNNER_TEMP/profile.html"
+          node .github/sync.mjs "$RUNNER_TEMP/profile.html"
+      - name: Save changed settings
+        run: |
+          git add settings.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Sync Pifo CS2 settings from settings.gg'
+          git push origin HEAD:main

@@ -46,6 +46,26 @@ function renderSettings(data) {
   crosshair.textContent = data.crosshair;
   launch.textContent = data.launch;
   groups.replaceChildren(fragment);
+  const metrics = document.getElementById('metrics');
+  if (metrics) {
+    const mouse = new Map(data.groups.find(([name]) => name === 'Mouse')[1]);
+    const distance = 360 * 2.54 / (Number(mouse.get('eDPI')) * Number(mouse.get('m_yaw')));
+    document.getElementById('distance').textContent = Number.isFinite(distance) && distance > 0
+      ? 'Oyunda tam bir tur için fareyi ' + distance.toFixed(2).replace('.', ',') + ' cm kaydırıyorum.' : '';
+    const ruler = document.querySelector('#cs .stage .ruler') || document.createElement('span');
+    ruler.className = 'ruler';
+    ruler.hidden = !Number.isFinite(distance) || distance <= 0;
+    ruler.textContent = distance.toFixed(2).replace('.', ',') + ' cm';
+    document.querySelector('#cs .stage').append(ruler);
+    metrics.replaceChildren();
+    for (const [name, key] of [['DPI','DPI'],['Sensitivity','Mouse Sensitivity'],['eDPI','eDPI']]) {
+      const row = document.createElement('div');
+      row.innerHTML = '<dt></dt><dd></dd>';
+      row.firstChild.textContent = name;
+      row.lastChild.textContent = mouse.get(key).replace('.', ',');
+      metrics.append(row);
+    }
+  }
   snapshot = serialized;
 }
 

@@ -3,53 +3,97 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111011">
+  <meta name="theme-color" content="#100f0f">
   <title>PIFO — Counter-Strike 2</title>
   <link rel="preload" href="istanbul.webp" as="image">
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main id="top">
-    <div class="cover">
-      <div class="landscape" aria-hidden="true">
-        <img src="istanbul.webp" alt="" fetchpriority="high">
-    </div>
+<nav aria-label="Bölümler">
+  <a href="#top">PIFO</a>
+  <a href="#cs">CS2</a>
+  <a href="#hardware">Donanım</a>
+  <a href="#links">Bağlantılar</a>
+  <a href="#archive">Atatürk</a>
+</nav>
+<main>
+  <section id="top">
+    <div class="page">
+      <div class="stage" aria-hidden="true"></div>
       <header>
         <h1>PIFO</h1>
         <p class="meta">Counter-Strike 2 &nbsp;/&nbsp; Türkiye</p>
         <p class="intro">Kendim için Counter-Strike 2 oynuyorum. Kim bilir, belki bir gün Eternal Fire için oynarım.</p>
+        <a class="action" href="#cs">CS2 ayarlarım <span>↓</span></a>
       </header>
-      <nav aria-label="Profil">
-        <button data-panel="cs2Panel">CS2 ayarlarım</button>
-        <button data-panel="pcPanel">Donanım</button>
-      </nav>
-      <a class="down" href="#vapur" aria-label="Vapura doğru kaydır">↓</a>
     </div>
-    <div id="vapur" hidden>
-      <div class="end">
-        <a href="#top">↑ PIFO</a>
-        <button data-panel="cs2Panel">CS2 ayarlarım</button>
-        <button data-panel="pcPanel">Donanım</button>
+  </section>
+  <section id="cs">
+    <div class="page">
+      <div class="stage" aria-hidden="true"></div>
+      <div class="copy">
+        <h2>Hassasiyet</h2>
+        <p id="distance"></p>
+        <dl id="metrics"></dl>
+        <button class="action" data-panel="cs2Panel">Tüm CS2 ayarları <span>↗</span></button>
       </div>
     </div>
-    <footer>
-      <a href="https://x.com/PIFOcsgo" target="_blank" rel="noopener">X</a>
-      <a href="https://www.youtube.com/@etlibiftek" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://www.twitch.tv/etlibiftek" target="_blank" rel="noopener">Twitch</a>
-      <a href="https://github.com/EtliBiftek?tab=repositories" target="_blank" rel="noopener">GitHub</a>
-      <a id="email" href="mailto:official.pifo@gmail.com" title="official.pifo@gmail.com">E-posta</a>
-      <button data-panel="ataturkPanel">Atatürk</button>
-    </footer>
-  </main>
-  <dialog>
-    <button class="close" aria-label="Kapat" autofocus>×</button>
-    <section id="cs2Panel"></section>
-    <div id="dynamicPanels"></div>
-  </dialog>
-  <script src="panels.js"></script>
-  <script src="settings.js"></script>
-  <script src="app.js"></script>
-  <script type="module" src="window.js"></script>
+  </section>
+  <section id="hardware">
+    <div class="page">
+      <div class="stage" aria-hidden="true"></div>
+      <div class="copy">
+        <h2>Donanım</h2>
+        <div class="parts">
+          <button aria-pressed="true">GeForce RTX 3070</button>
+          <button aria-pressed="false">Ryzen 5 5600</button>
+          <button aria-pressed="false">16 GB DDR4</button>
+        </div>
+        <button class="action" data-panel="pcPanel">Tüm parçalar <span>↗</span></button>
+      </div>
+    </div>
+  </section>
+  <section id="links">
+    <div class="page">
+      <div class="keyboard">
+        <h2>Bağlantılar</h2>
+        <div class="stage">
+          <div class="keys">
+            <a href="https://x.com/PIFOcsgo" target="_blank" rel="noopener">X</a>
+            <a href="https://www.youtube.com/@etlibiftek" target="_blank" rel="noopener">YouTube</a>
+            <a href="https://www.twitch.tv/etlibiftek" target="_blank" rel="noopener">Twitch</a>
+            <a href="https://github.com/EtliBiftek?tab=repositories" target="_blank" rel="noopener">GitHub</a>
+            <a id="email" href="mailto:official.pifo@gmail.com" title="official.pifo@gmail.com">E-posta</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="archive">
+    <div class="page">
+      <div class="stage"><img src="ataturk.jpg" alt="Mustafa Kemal Atatürk, 1930&#8217;lar"></div>
+      <div class="copy">
+        <h2>Mustafa Kemal<br>Atatürk</h2>
+        <p class="meta">1881 — 1938</p>
+        <div class="parts">
+          <button data-panel="ataturkPanel">Hayatı ve düşünceleri</button>
+          <button data-panel="ataturkPanel" data-document="1">Gençliğe Hitabe</button>
+          <button data-panel="ataturkPanel" data-document="0">İstiklal Marşı</button>
+        </div>
+        <a class="credit" href="https://commons.wikimedia.org/wiki/File:Ataturk1930s.jpg" target="_blank" rel="noopener">Fotoğraf · Wikimedia Commons ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+<dialog>
+  <button class="close" aria-label="Kapat" autofocus>×</button>
+  <section id="cs2Panel"></section>
+  <div id="dynamicPanels"></div>
+</dialog>
+<script src="panels.js"></script>
+<script src="settings.js"></script>
+<script src="app.js"></script>
+<script type="module" src="window.js"></script>
 </body>
 </html>

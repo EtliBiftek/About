@@ -1,105 +1,134 @@
+import * as T from './vendor/three/three.module.min.js';
+import { mouse, hardware, keyboard, gallery } from './models.js';
+
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const canvas = document.createElement('canvas');
+const context = canvas.getContext('webgl2', { alpha:true, antialias:true });
+if (context) start();
 
-if (!motion.matches && canvas.getContext('webgl2', { alpha: true, antialias: true })) {
-  const THREE = await import('./vendor/three/three.module.min.js');
-  const { createVoyage } = await import('./voyage.js');
-  const drawVoyage = createVoyage();
-  const route = document.getElementById('vapur');
-  const container = document.querySelector('.landscape');
-  const photo = container.querySelector('img');
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 28);
-  const target = new THREE.Vector2();
-  container.append(canvas);
-
-  function resize() {
-    const { clientWidth, clientHeight } = container;
-    camera.aspect = clientWidth / clientHeight;
-    camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
-    renderer.setSize(clientWidth, clientHeight, false);
-  }
-  resize();
-  new ResizeObserver(resize).observe(container);
-  addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse') return;
-    target.set(event.clientX / innerWidth - .5, .5 - event.clientY / innerHeight);
-  });
-
-  // Parallel streaks at different distances move at the same world speed.
-  const positions = new Float32Array(1200 * 6);
-  for (let i = 0; i < positions.length; i += 6) {
-    const x = Math.random() * 42 - 21;
-    const y = Math.random() * 22 - 11;
-    const z = -4 - Math.random() * 17;
-    positions.set([x, y, z, x + .016, y + .075, z], i);
-  }
-  const geometry = new THREE.BufferGeometry();
-  const vertices = new THREE.BufferAttribute(positions, 3);
-  geometry.setAttribute('position', vertices);
-  const rain = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({
-    color: 0xfaf5eb, transparent: true, opacity: .19
+function glass(root) {
+  const image = new T.TextureLoader().load('istanbul.webp');
+  image.colorSpace = T.SRGBColorSpace;
+  const view = new T.Mesh(new T.PlaneGeometry(2,2), new T.MeshBasicMaterial({map:image}));
+  view.position.z=-1;
+  root.add(view);
+  const pane = new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
+    transparent:true,
+    uniforms:{clock:{value:0}, aspect:{value:1}, photo:{value:image}, crop:{value:new T.Vector2()}},
+    vertexShader:`
+      varying vec2 coord;
+      void main(){
+        coord=uv;
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+      }`,
+    fragmentShader:`
+      varying vec2 coord;
+      uniform float clock,aspect;
+      uniform vec2 crop;
+      uniform sampler2D photo;
+      float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+      void main(){
+        vec2 cell=coord*vec2(aspect,1.)*32.;
+        float column=hash(vec2(floor(cell.x),1.));
+        cell.y+=clock*step(.87,column)*(.25+column)*.56;
+        vec2 id=floor(cell);
+        float rnd=hash(id);
+        vec2 pos=fract(cell)-.5+vec2(rnd-.5,hash(id+4.)-.5)*.61;
+        pos.y*=.78;
+        float size=.021+.104*pow(rnd,4.);
+        float r=length(pos)/size;
+        vec2 uv=(coord-.5)*crop+vec2(.5);
+        vec3 tint=texture2D(photo,uv+pos*.38).rgb;
+        float gleam=exp(-55.*dot(pos/size-vec2(-.28,.43),pos/size-vec2(-.28,.43)));
+        float streak=smoothstep(.95,.995,cos((coord.y-.18*coord.x)*16.))*smoothstep(.8,.98,coord.y);
+        gl_FragColor=vec4(tint*.65+gleam*.72+streak*.16, .78*(1.-smoothstep(.71,1.,r))+.18*streak);
+        #include <colorspace_fragment>
+      }`
   }));
-  scene.add(rain);
+  root.add(pane);
+  return (p,x,time,aspect)=>{
+    const w=Math.max(aspect,1.48)*1.04, h=Math.max(1,aspect/1.48)*1.04;
+    view.scale.set(w,h,1);
+    view.position.x=-(w-aspect)*.43-x*.03;
+    pane.scale.set(aspect,1,1);
+    pane.position.x=-x*.008;
+    pane.material.uniforms.aspect.value=aspect;
+    pane.material.uniforms.crop.value.set(aspect/w,1/h);
+    pane.material.uniforms.clock.value=time;
+  };
+}
 
-  let previous = 0;
-  let elapsed = 0;
-  const cover = document.querySelector('.cover');
-  const clamp = value => Math.min(1, Math.max(0, value));
-  function render(now) {
-    if (now - previous < 1000 / 32) return;
-    const dt = Math.min((now - previous) / 1000, .06);
-    previous = now;
-    elapsed += dt;
-    const scroll = window.scrollY / cover.offsetHeight;
-    const blend = clamp((scroll - .52) / .48);
-    const progress = clamp((window.scrollY - cover.offsetHeight * .52) /
-      Math.max(1, document.documentElement.scrollHeight - innerHeight - cover.offsetHeight * .52));
-    container.style.setProperty('--photo', 1 - blend * .68);
-    container.style.setProperty('--shade', 1 - blend * .68);
-    // Fade between the rain-only pass and the harbour without a hard cut.
-    canvas.style.opacity = blend > 0 ? blend : clamp(1 - scroll / .52);
-    if (blend > 0) {
-      renderer.autoClear = true;
-      drawVoyage(renderer, progress, elapsed, camera.aspect);
-      renderer.autoClear = false;
-      renderer.clearDepth();
-    } else {
-      renderer.autoClear = true;
+function start() {
+  const renderer = new T.WebGLRenderer({canvas,context,alpha:true,antialias:true});
+  const scenes = [glass,mouse,hardware,keyboard,gallery].map((build,index)=>{
+    const section = document.querySelectorAll('main > section')[index];
+    const stage = section.querySelector('.stage');
+    const output = document.createElement('canvas');
+    output.setAttribute('aria-hidden','true');
+    stage.prepend(output);
+    const scene = new T.Scene();
+    const camera = new T.OrthographicCamera(-1,1,1,-1,.1,100);
+    const root = new T.Group();
+    scene.add(root);
+    const key = new T.DirectionalLight(0xffeed7,3.6);
+    key.position.set(-4,6,2);
+    const rim = new T.DirectionalLight(0xffefdf,3.2);
+    rim.position.set(2,3,-5);
+    scene.add(key,rim,new T.HemisphereLight(0xfff8f0,0xbfb7ad,1.22));
+    const update = build(root);
+    return {section,stage,output,scene,camera,root,update,index,ctx:output.getContext('2d')};
+  });
+  const nav = [...document.querySelectorAll('nav a')];
+  let pointer=0, x=0, last=0, elapsed=0;
+  addEventListener('pointermove',e=>{ if(e.pointerType==='mouse') pointer=e.clientX/innerWidth-.5; });
+  document.body.classList.toggle('interactive',!motion.matches);
+  motion.addEventListener('change',()=>document.body.classList.toggle('interactive',!motion.matches));
+
+  function draw(item,rect,p) {
+    const {output,scene,camera,update,index,ctx}=item;
+    const ratio=Math.min(devicePixelRatio,1.5,1920/rect.width);
+    const width=Math.round(rect.width*ratio), height=Math.round(rect.height*ratio);
+    if (!width || !height) return;
+    if (output.width!==width || output.height!==height) {
+      output.width=width;
+      output.height=height;
     }
-    const ease = 1 - Math.exp(-4 * dt);
-    camera.position.x += (target.x - camera.position.x) * ease;
-    camera.position.y += (target.y - camera.position.y) * ease;
-    photo.style.transform = `scale(1.025) translate(${-camera.position.x}%, ${camera.position.y}%)`;
-    for (let i = 0; i < positions.length; i += 6) {
-      let x = positions[i] - 1.2 * dt;
-      let y = positions[i + 1] - 5.625 * dt;
-      if (y < -11) {
-        y += 22;
-        x = Math.random() * 42 - 19;
-      }
-      positions[i] = x;
-      positions[i + 1] = y;
-      positions[i + 3] = x + .016;
-      positions[i + 4] = y + .075;
-    }
-    vertices.needsUpdate = true;
-    renderer.render(scene, camera);
+    if (canvas.width!==width || canvas.height!==height) renderer.setSize(width,height,false);
+    const aspect=width/height;
+    const span=[2, Math.max(7.2,7.9/aspect), Math.max(7,10.6/aspect),11.6/aspect,
+      4*rect.height/document.querySelector('#archive img').offsetWidth][index];
+    camera.left=-span*aspect/2;
+    camera.right=-camera.left;
+    camera.top=span/2;
+    camera.bottom=-span/2;
+    camera.updateProjectionMatrix();
+    const angle=[0,.77,0,.94,0][index];
+    const center=index===1 ? .62 : 0;
+    camera.position.set(0,center+Math.sin(angle)*14,Math.cos(angle)*14);
+    camera.lookAt(0,center,0);
+    update(p,x,elapsed,aspect);
+    renderer.render(scene,camera);
+    ctx.clearRect(0,0,width,height);
+    ctx.drawImage(canvas,0,0);
   }
 
-  function syncMotion() {
-    route.hidden = motion.matches;
-    document.body.classList.toggle('sailing', !motion.matches);
-    canvas.hidden = motion.matches;
-    if (motion.matches) container.removeAttribute('style');
-    if (motion.matches) photo.style.transform = '';
-    const paused = document.hidden || motion.matches || document.querySelector('dialog').open;
-    renderer.setAnimationLoop(paused ? null : render);
+  function frame(now) {
+    if (now-last<31 || document.hidden || document.querySelector('dialog').open) return;
+    const dt=Math.min((now-last)/1000,.05);
+    last=now;
+    if (!motion.matches) elapsed+=dt;
+    x=motion.matches ? 0 : T.MathUtils.damp(x,pointer,5,dt);
+    for (const item of scenes) {
+      const rect=item.stage.getBoundingClientRect();
+      const box=item.section.getBoundingClientRect();
+      const current=box.top<=innerHeight*.5 && box.bottom>innerHeight*.5;
+      const link = nav[item.index];
+      if (current && !link.hasAttribute('aria-current')) link.setAttribute('aria-current','location');
+      if (!current) link.removeAttribute('aria-current');
+      if (rect.bottom<=0 || rect.top>=innerHeight) continue;
+      const p=motion.matches ? .55 : T.MathUtils.clamp(-box.top/Math.max(1,box.height-innerHeight),0,1);
+      draw(item,rect,p);
+    }
   }
-  motion.addEventListener('change', syncMotion);
-  document.addEventListener('visibilitychange', syncMotion);
-  new MutationObserver(syncMotion).observe(document.querySelector('dialog'), { attributeFilter: ['open'] });
-  syncMotion();
+  renderer.setAnimationLoop(frame);
 }

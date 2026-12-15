@@ -10,19 +10,29 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="cover">
-    <div class="landscape" aria-hidden="true">
-      <img src="istanbul.webp" alt="" fetchpriority="high">
+  <main id="top">
+    <div class="cover">
+      <div class="landscape" aria-hidden="true">
+        <img src="istanbul.webp" alt="" fetchpriority="high">
     </div>
-    <header>
-      <h1>PIFO</h1>
-      <p class="meta">Counter-Strike 2 &nbsp;/&nbsp; Türkiye</p>
-      <p class="intro">Kendim için Counter-Strike 2 oynuyorum. Kim bilir, belki bir gün Eternal Fire için oynarım.</p>
-    </header>
-    <nav aria-label="Profil">
-      <button data-panel="cs2Panel">CS2 ayarlarım</button>
-      <button data-panel="pcPanel">Donanım</button>
-    </nav>
+      <header>
+        <h1>PIFO</h1>
+        <p class="meta">Counter-Strike 2 &nbsp;/&nbsp; Türkiye</p>
+        <p class="intro">Kendim için Counter-Strike 2 oynuyorum. Kim bilir, belki bir gün Eternal Fire için oynarım.</p>
+      </header>
+      <nav aria-label="Profil">
+        <button data-panel="cs2Panel">CS2 ayarlarım</button>
+        <button data-panel="pcPanel">Donanım</button>
+      </nav>
+      <a class="down" href="#vapur" aria-label="Vapura doğru kaydır">↓</a>
+    </div>
+    <div id="vapur" hidden>
+      <div class="end">
+        <a href="#top">↑ PIFO</a>
+        <button data-panel="cs2Panel">CS2 ayarlarım</button>
+        <button data-panel="pcPanel">Donanım</button>
+      </div>
+    </div>
     <footer>
       <a href="https://x.com/PIFOcsgo" target="_blank" rel="noopener">X</a>
       <a href="https://www.youtube.com/@etlibiftek" target="_blank" rel="noopener">YouTube</a>

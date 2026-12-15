@@ -3,6 +3,9 @@ const canvas = document.createElement('canvas');
 
 if (!motion.matches && canvas.getContext('webgl2', { alpha: true, antialias: true })) {
   const THREE = await import('./vendor/three/three.module.min.js');
+  const { createVoyage } = await import('./voyage.js');
+  const drawVoyage = createVoyage();
+  const route = document.getElementById('vapur');
   const container = document.querySelector('.landscape');
   const photo = container.querySelector('img');
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
@@ -42,10 +45,30 @@ if (!motion.matches && canvas.getContext('webgl2', { alpha: true, antialias: tru
   scene.add(rain);
 
   let previous = 0;
+  let elapsed = 0;
+  const cover = document.querySelector('.cover');
+  const clamp = value => Math.min(1, Math.max(0, value));
   function render(now) {
     if (now - previous < 1000 / 32) return;
     const dt = Math.min((now - previous) / 1000, .06);
     previous = now;
+    elapsed += dt;
+    const scroll = window.scrollY / cover.offsetHeight;
+    const blend = clamp((scroll - .52) / .48);
+    const progress = clamp((window.scrollY - cover.offsetHeight * .52) /
+      Math.max(1, document.documentElement.scrollHeight - innerHeight - cover.offsetHeight * .52));
+    container.style.setProperty('--photo', 1 - blend * .68);
+    container.style.setProperty('--shade', 1 - blend * .68);
+    // Fade between the rain-only pass and the harbour without a hard cut.
+    canvas.style.opacity = blend > 0 ? blend : clamp(1 - scroll / .52);
+    if (blend > 0) {
+      renderer.autoClear = true;
+      drawVoyage(renderer, progress, elapsed, camera.aspect);
+      renderer.autoClear = false;
+      renderer.clearDepth();
+    } else {
+      renderer.autoClear = true;
+    }
     const ease = 1 - Math.exp(-4 * dt);
     camera.position.x += (target.x - camera.position.x) * ease;
     camera.position.y += (target.y - camera.position.y) * ease;
@@ -67,7 +90,10 @@ if (!motion.matches && canvas.getContext('webgl2', { alpha: true, antialias: tru
   }
 
   function syncMotion() {
+    route.hidden = motion.matches;
+    document.body.classList.toggle('sailing', !motion.matches);
     canvas.hidden = motion.matches;
+    if (motion.matches) container.removeAttribute('style');
     if (motion.matches) photo.style.transform = '';
     const paused = document.hidden || motion.matches || document.querySelector('dialog').open;
     renderer.setAnimationLoop(paused ? null : render);

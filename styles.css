@@ -20,7 +20,7 @@ button:hover, a:hover, summary:hover { color: var(--signal); }
 
 .cover {
   position: relative;
-  isolation: isolate;
+
   display: grid;
   grid-template-rows: 1fr auto auto;
   min-height: 100vh;
@@ -33,7 +33,7 @@ button:hover, a:hover, summary:hover { color: var(--signal); }
   width: 100%;
   height: 100%;
 }
-.landscape { z-index: -1; overflow: hidden; pointer-events: none; }
+.landscape { position: fixed; z-index: -1; overflow: hidden; pointer-events: none; }
 .landscape img { object-fit: cover; object-position: 65% 60%; }
 .landscape::after {
   content: "";
@@ -66,11 +66,12 @@ nav button::after {
 }
 nav button:hover::after { transform: translate(3px,-3px); }
 footer {
+  padding-inline: 5.8vw;
   display: flex;
   flex-wrap: wrap;
   gap: 4px clamp(16px, 2.6vw, 48px);
   font-size: clamp(.9rem, 1.1vw, 1.1rem);
-  padding: 3vh 0;
+  padding-block: 3vh;
 }
 footer > * { padding: 8px 0; }
 footer button { margin-left: auto; }
@@ -130,9 +131,37 @@ dt, .ataturk-topic span, section p { color: var(--soft-ink); }
   header { align-self: end; padding: 33svh 0 6svh; }
   h1 { font-size: clamp(4rem, 20vw, 6rem); }
   .meta { margin: 12px 0 24px; }
-  footer { font-size: .84rem; padding: 2vh 0; gap: 0 16px; }
+  footer { font-size: .84rem; padding-block: 2vh; gap: 0 16px; }
   footer button { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::after { transition: none !important; }
+}
+
+main { isolation: isolate; }
+.landscape canvas { z-index: 1; }
+.landscape img { opacity: var(--photo, 1); }
+.landscape::after { z-index: 2; opacity: var(--shade, 1); }
+.down { display: none; }
+.sailing .down {
+  display: block;
+  justify-self: center;
+  padding: 1.5vh 32px;
+  font-size: 1.6rem;
+}
+#vapur { height: 170svh; position: relative; }
+.end {
+  position: absolute;
+  inset: auto 5.8vw 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 16px;
+  font-size: clamp(.95rem, 2vw, 1.35rem);
+}
+.end a { margin-right: auto; }
+.sailing footer, .end { text-shadow: 0 1px 4px #000; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }

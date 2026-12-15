@@ -1,92 +1,45 @@
 <!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3ead8">
+  <meta name="theme-color" content="#111011">
   <title>PIFO — Counter-Strike 2</title>
+  <link rel="preload" href="istanbul.webp" as="image">
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="performance.css">
 </head>
 <body>
-  <header class="masthead wrap">
-    <a class="wordmark" href="#top">PIFO</a>
-    <nav aria-label="Sayfa bölümleri">
-      <a href="#content">İçerik</a>
-      <a href="#social">Sosyal</a>
-      <a href="#ataturk">Atatürk</a>
+  <main class="cover">
+    <div class="landscape" aria-hidden="true">
+      <img src="istanbul.webp" alt="" fetchpriority="high">
+    </div>
+    <header>
+      <h1>PIFO</h1>
+      <p class="meta">Counter-Strike 2 &nbsp;/&nbsp; Türkiye</p>
+      <p class="intro">Kendim için Counter-Strike 2 oynuyorum. Kim bilir, belki bir gün Eternal Fire için oynarım.</p>
+    </header>
+    <nav aria-label="Profil">
+      <button data-panel="cs2Panel">CS2 ayarlarım</button>
+      <button data-panel="pcPanel">Donanım</button>
     </nav>
-  </header>
-
-  <main id="top">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-intro">
-        <p class="eyebrow">Counter-Strike 2 oyuncusu</p>
-        <h1 id="hero-title">PIFO</h1>
-        <p class="hero-copy">Kendim için <strong>Counter-Strike 2</strong> oynuyorum. Kim bilir, belki bir gün <strong>Eternal Fire</strong> için oynarım.</p>
-        <dl class="player-info">
-          <div><dt>Bölge</dt><dd>Türkiye</dd></div>
-          <div><dt>Rol</dt><dd>Rifler / Entry</dd></div>
-        </dl>
-      </div>
-      <figure class="hero-print">
-        <img src="son-tren.jpg" alt="Gece perona yanaşan trenin mürekkep çizimi" width="1200" height="800" fetchpriority="high">
-      </figure>
-    </section>
-
-    <section class="section wrap" id="content">
-      <h2 class="section-title">Özel İçerik</h2>
-      <div class="content-grid">
-        <button type="button" class="feature native-open" data-panel="cs2Panel">
-          <span class="feature-label">CS2 / CONFIG</span>
-          <span class="feature-title">Counter-Strike 2 Ayarları</span>
-          <span class="feature-desc">Crosshair, video, sensitivity ve diğer oyun ayarlarım.</span>
-        </button>
-        <button type="button" class="feature native-open" data-panel="pcPanel">
-          <span class="feature-label">Donanım</span>
-          <span class="feature-title">Bilgisayar Parçalarım</span>
-          <span class="feature-desc">Sistemim ve çevre birimlerim.</span>
-        </button>
-        <a class="feature" id="reactionLink" href="#reactionPanel">
-          <span class="feature-label">Refleks</span>
-          <span class="feature-title">Reaction Test</span>
-          <span class="feature-desc">Beş turda ortalama tepki süreni ölç.</span>
-        </a>
-      </div>
-    </section>
-
-    <section class="section wrap" id="social">
-      <h2 class="section-title">Sosyal Bağlantılar</h2>
-      <div class="social-grid">
-        <a href="https://x.com/PIFOcsgo" target="_blank" rel="noopener"><strong>X / Twitter</strong><span>@PIFOcsgo ↗</span></a>
-        <a href="https://www.youtube.com/@etlibiftek" target="_blank" rel="noopener"><strong>YouTube</strong><span>@etlibiftek ↗</span></a>
-        <a href="https://www.twitch.tv/etlibiftek" target="_blank" rel="noopener"><strong>Twitch</strong><span>etlibiftek ↗</span></a>
-        <a href="https://github.com/EtliBiftek?tab=repositories" target="_blank" rel="noopener"><strong>GitHub</strong><span>EtliBiftek ↗</span></a>
-        <a id="emailPill" href="mailto:official.pifo@gmail.com"><strong>E-postayı kopyala</strong><span>official.pifo@gmail.com</span></a>
-      </div>
-    </section>
-
-    <section class="section wrap" id="ataturk">
-      <h2 class="section-title">Atatürk</h2>
-      <a class="ataturk-wrap" id="ataturkLink" href="#ataturkPanel">
-        <div>
-          <p class="eyebrow">Mustafa Kemal Atatürk · 1881 — 1938</p>
-          <h3>Fikirleri yaşamaya devam ediyor.</h3>
-        </div>
-        <div>
-          <p>Türkiye Cumhuriyeti'nin kurucusu Mustafa Kemal Atatürk'e saygıyla. Akıl, bilim, eğitim ve bağımsızlık üzerine bıraktığı miras gelecek nesillere yol göstermeye devam ediyor.</p>
-          <span class="ataturk-mark">Daha fazla bilgi ↗</span>
-        </div>
-      </a>
-    </section>
+    <footer>
+      <a href="https://x.com/PIFOcsgo" target="_blank" rel="noopener">X</a>
+      <a href="https://www.youtube.com/@etlibiftek" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.twitch.tv/etlibiftek" target="_blank" rel="noopener">Twitch</a>
+      <a href="https://github.com/EtliBiftek?tab=repositories" target="_blank" rel="noopener">GitHub</a>
+      <a id="email" href="mailto:official.pifo@gmail.com" title="official.pifo@gmail.com">E-posta</a>
+      <button data-panel="ataturkPanel">Atatürk</button>
+    </footer>
   </main>
-
-  <div class="overlay-backdrop" id="backdrop"></div><div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-hidden="true" inert><button type="button" class="close" id="closeBtn" aria-label="Paneli kapat">✕</button>
-<iframe id="frame" title="Content" style="display:none"></iframe>
-<div id="dynamicPanels"></div>
-<section class="reaction" id="reactionPanel"><div class="reaction-inner"><h2>Reaction Test</h2><p>Başlat'a bas. Alan kırmızı olduğunda olabildiğince hızlı tıkla.</p><button type="button" class="reaction-area" id="reactionArea">Hazır olduğunda başlat.</button><div class="reaction-controls"><button class="btn" id="reactionStart">Başlat</button><span class="stats" id="reactionStats">0 / 5 · —</span></div></div></section></div><div class="toast" id="toast" role="status">Kopyalandı</div>
-<script src="panels.js"></script>
-<script src="app.js"></script>
+  <dialog>
+    <button class="close" aria-label="Kapat" autofocus>×</button>
+    <section id="cs2Panel"></section>
+    <div id="dynamicPanels"></div>
+  </dialog>
+  <script src="panels.js"></script>
+  <script src="settings.js"></script>
+  <script src="app.js"></script>
+  <script type="module" src="window.js"></script>
 </body>
 </html>

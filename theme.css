@@ -1,11 +1,12 @@
 :root {
-  --paper: #f3ead8;
-  --cream: #fbf4e6;
-  --wash: #e9ddc8;
-  --ink: #251f1c;
-  --soft-ink: #615348;
-  --rule: #a09281;
-  --signal: #a32a24;
+  color-scheme: dark;
+  --paper: #111011;
+  --cream: #1b1919;
+  --wash: #262323;
+  --ink: #f4eee1;
+  --soft-ink: #c2bbb1;
+  --rule: #524e49;
+  --signal: #e36a57;
   --sans: "Arial", sans-serif;
   --serif: Georgia, "Times New Roman", serif;
   --mono: Consolas, "Courier New", monospace;

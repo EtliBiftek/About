@@ -1,15 +1,5 @@
-.spotlight{
-  left:0;
-  top:0;
-  will-change:transform,opacity;
-}
-
-body.panel-open .spotlight{
-  opacity:0!important;
-}
-
 .overlay-backdrop{
-  background:rgba(0,0,0,.86);
+  background:rgba(37,31,28,.72);
   backdrop-filter:none;
   -webkit-backdrop-filter:none;
   transition:opacity .18s linear;

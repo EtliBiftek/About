@@ -1,0 +1,22 @@
+:root {
+  --paper: #f3ead8;
+  --cream: #fbf4e6;
+  --wash: #e9ddc8;
+  --ink: #251f1c;
+  --soft-ink: #615348;
+  --rule: #a09281;
+  --signal: #a32a24;
+  --sans: "Arial", sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  --mono: Consolas, "Courier New", monospace;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+}
+
+::selection {
+  color: var(--cream);
+  background: var(--signal);
+}

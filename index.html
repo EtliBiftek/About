@@ -1,36 +1,92 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#1d1d1d" />
-<title>PIFO — Counter Strike 2</title>
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="performance.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3ead8">
+  <title>PIFO — Counter-Strike 2</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="performance.css">
 </head>
 <body>
-<div class="spotlight" id="spotlight"></div>
+  <header class="masthead wrap">
+    <a class="wordmark" href="#top">PIFO</a>
+    <nav aria-label="Sayfa bölümleri">
+      <a href="#content">İçerik</a>
+      <a href="#social">Sosyal</a>
+      <a href="#ataturk">Atatürk</a>
+    </nav>
+  </header>
 
-<main id="top">
-<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow" data-i18n="kicker">Counter Strike 2 Oyuncusu</div><h1 class="hero-title"><span class="outline">PIFO</span>PIFO</h1><p class="hero-copy" data-i18n-html="heroCopy">Kendim için <strong>Counter Strike 2</strong> oynuyorum. Kim bilir, belki bir gün <strong>Eternal Fire</strong> için oynarım.</p></div><aside class="hero-side"><div class="status-card"><div class="status-row"><span>Bölge</span><span>Türkiye</span></div><div class="status-row"><span>Rol</span><span>Rifler / Entry</span></div></div><div class="quick"><a id="emailPill" href="mailto:official.pifo@gmail.com">E-posta ↗</a><a href="https://x.com/PIFOcsgo" target="_blank">X / Twitter ↗</a><a href="https://www.youtube.com/@etlibiftek" target="_blank">YouTube ↗</a><a href="https://github.com/EtliBiftek?tab=repositories" target="_blank">GitHub ↗</a></div></aside></div></section>
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-intro">
+        <p class="eyebrow">Counter-Strike 2 oyuncusu</p>
+        <h1 id="hero-title">PIFO</h1>
+        <p class="hero-copy">Kendim için <strong>Counter-Strike 2</strong> oynuyorum. Kim bilir, belki bir gün <strong>Eternal Fire</strong> için oynarım.</p>
+        <dl class="player-info">
+          <div><dt>Bölge</dt><dd>Türkiye</dd></div>
+          <div><dt>Rol</dt><dd>Rifler / Entry</dd></div>
+        </dl>
+      </div>
+      <figure class="hero-print">
+        <img src="son-tren.jpg" alt="Gece perona yanaşan trenin mürekkep çizimi" width="1200" height="800" fetchpriority="high">
+      </figure>
+    </section>
 
-<section class="section" id="ataturk"><div class="wrap"><div class="section-head"><span class="section-num">1/</span><h2 class="section-title">Atatürk</h2><p class="section-note"></p></div><a class="ataturk-wrap" id="ataturkLink" href="#" aria-label="Atatürk hakkında bilgi panelini aç"><div><div class="ataturk-kicker">Mustafa Kemal Atatürk</div><h3 class="ataturk-name">Fikirleri <span>yaşamaya devam ediyor.</span></h3></div><div class="ataturk-copy"><strong>1881 — 1938</strong><br><br>Türkiye Cumhuriyeti'nin kurucusu Mustafa Kemal Atatürk'e saygıyla. Akıl, bilim, eğitim ve bağımsızlık üzerine bıraktığı miras gelecek nesillere yol göstermeye devam ediyor.<div class="ataturk-mark">Daha fazla bilgi için tıkla</div></div></a></div></section>
+    <section class="section wrap" id="content">
+      <h2 class="section-title">Özel İçerik</h2>
+      <div class="content-grid">
+        <button type="button" class="feature native-open" data-panel="cs2Panel">
+          <span class="feature-label">CS2 / CONFIG</span>
+          <span class="feature-title">Counter-Strike 2 Ayarları</span>
+          <span class="feature-desc">Crosshair, video, sensitivity ve diğer oyun ayarlarım.</span>
+        </button>
+        <button type="button" class="feature native-open" data-panel="pcPanel">
+          <span class="feature-label">Donanım</span>
+          <span class="feature-title">Bilgisayar Parçalarım</span>
+          <span class="feature-desc">Sistemim ve çevre birimlerim.</span>
+        </button>
+        <a class="feature" id="reactionLink" href="#reactionPanel">
+          <span class="feature-label">Refleks</span>
+          <span class="feature-title">Reaction Test</span>
+          <span class="feature-desc">Beş turda ortalama tepki süreni ölç.</span>
+        </a>
+      </div>
+    </section>
 
-<section class="section" id="social"><div class="wrap"><div class="section-head"><span class="section-num">2/</span><h2 class="section-title">Sosyal Bağlantılar</h2><p class="section-note"></p></div><div class="social-grid">
-<a class="social-card" href="https://x.com/PIFOcsgo" target="_blank"><div class="card-top"><span class="card-index">001</span></div><div><div class="card-name">X / Twitter</div><div class="card-handle">@PIFOcsgo</div></div></a>
-<a class="social-card" href="https://www.youtube.com/@etlibiftek" target="_blank"><div class="card-top"><span class="card-index">002</span></div><div><div class="card-name">YouTube</div><div class="card-handle">@etlibiftek</div></div></a>
-<a class="social-card" href="https://www.twitch.tv/etlibiftek" target="_blank"><div class="card-top"><span class="card-index">003</span></div><div><div class="card-name">Twitch</div><div class="card-handle">etlibiftek</div></div></a>
-</div></div></section>
-<section class="section" id="content"><div class="wrap"><div class="section-head"><span class="section-num">3/</span><h2 class="section-title">Özel İçerik</h2><p class="section-note"></p></div><div class="content-grid">
-<button type="button" class="feature native-open" data-panel="cs2Panel"><span class="feature-label">CS2 / CONFIG</span><div><h3 class="feature-title">Counter Strike 2 Ayarları</h3><p class="feature-desc">Crosshair, video, sensitivity ve kullandığım diğer oyun ayarları.</p></div><div class="feature-meta"><span class="feature-label">01</span></div></button>
-<button type="button" class="feature small native-open" data-panel="pcPanel"><span class="feature-label">HARDWARE</span><div><h3 class="feature-title">Bilgisayar Parçalarım</h3><p class="feature-desc">Kullandığım sistem ve çevre birimleri.</p></div><div class="feature-meta"><span class="feature-label">02</span></div></button>
-<a class="feature full" id="reactionLink" href="#"><span class="feature-label">INTERACTIVE</span><div><h3 class="feature-title">Reaction Test</h3><p class="feature-desc">5 turluk kısa refleks testi. Ortalama süreni ölç.</p></div><div class="feature-meta"><span class="feature-label">03</span></div></a>
-</div></div></section>
-</main>
-<div class="overlay-backdrop" id="backdrop"></div><div class="overlay" id="overlay" aria-hidden="true"><button class="close" id="closeBtn">✕</button>
+    <section class="section wrap" id="social">
+      <h2 class="section-title">Sosyal Bağlantılar</h2>
+      <div class="social-grid">
+        <a href="https://x.com/PIFOcsgo" target="_blank" rel="noopener"><strong>X / Twitter</strong><span>@PIFOcsgo ↗</span></a>
+        <a href="https://www.youtube.com/@etlibiftek" target="_blank" rel="noopener"><strong>YouTube</strong><span>@etlibiftek ↗</span></a>
+        <a href="https://www.twitch.tv/etlibiftek" target="_blank" rel="noopener"><strong>Twitch</strong><span>etlibiftek ↗</span></a>
+        <a href="https://github.com/EtliBiftek?tab=repositories" target="_blank" rel="noopener"><strong>GitHub</strong><span>EtliBiftek ↗</span></a>
+        <a id="emailPill" href="mailto:official.pifo@gmail.com"><strong>E-postayı kopyala</strong><span>official.pifo@gmail.com</span></a>
+      </div>
+    </section>
+
+    <section class="section wrap" id="ataturk">
+      <h2 class="section-title">Atatürk</h2>
+      <a class="ataturk-wrap" id="ataturkLink" href="#ataturkPanel">
+        <div>
+          <p class="eyebrow">Mustafa Kemal Atatürk · 1881 — 1938</p>
+          <h3>Fikirleri yaşamaya devam ediyor.</h3>
+        </div>
+        <div>
+          <p>Türkiye Cumhuriyeti'nin kurucusu Mustafa Kemal Atatürk'e saygıyla. Akıl, bilim, eğitim ve bağımsızlık üzerine bıraktığı miras gelecek nesillere yol göstermeye devam ediyor.</p>
+          <span class="ataturk-mark">Daha fazla bilgi ↗</span>
+        </div>
+      </a>
+    </section>
+  </main>
+
+  <div class="overlay-backdrop" id="backdrop"></div><div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-hidden="true" inert><button type="button" class="close" id="closeBtn" aria-label="Paneli kapat">✕</button>
 <iframe id="frame" title="Content" style="display:none"></iframe>
 <div id="dynamicPanels"></div>
-<section class="reaction" id="reactionPanel"><div class="reaction-inner"><h2>Reaction Test</h2><p>Başlat'a bas. Alan beyaz olduğunda olabildiğince hızlı tıkla.</p><div class="reaction-area" id="reactionArea">Hazır olduğunda başlat.</div><div class="reaction-controls"><button class="btn" id="reactionStart">Başlat</button><span class="stats" id="reactionStats">0 / 5 · —</span></div></div></section></div><div class="toast" id="toast">Kopyalandı</div>
+<section class="reaction" id="reactionPanel"><div class="reaction-inner"><h2>Reaction Test</h2><p>Başlat'a bas. Alan kırmızı olduğunda olabildiğince hızlı tıkla.</p><button type="button" class="reaction-area" id="reactionArea">Hazır olduğunda başlat.</button><div class="reaction-controls"><button class="btn" id="reactionStart">Başlat</button><span class="stats" id="reactionStats">0 / 5 · —</span></div></div></section></div><div class="toast" id="toast" role="status">Kopyalandı</div>
 <script src="panels.js"></script>
 <script src="app.js"></script>
-</body></html>
+</body>
+</html>

@@ -1,6 +1,8 @@
 import * as T from './vendor/three/three.module.min.js';
 import { mouse, hardware, keyboard, gallery } from './models.js';
 
+import { studio, lightProduct, fabric } from './studio.js';
+
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const canvas = document.createElement('canvas');
 const context = canvas.getContext('webgl2', { alpha:true, antialias:true });
@@ -60,6 +62,8 @@ function glass(root) {
 
 function start() {
   const renderer = new T.WebGLRenderer({canvas,context,alpha:true,antialias:true});
+  const env = studio();
+  fabric();
   const scenes = [glass,mouse,hardware,keyboard,gallery].map((build,index)=>{
     const section = document.querySelectorAll('main > section')[index];
     const stage = section.querySelector('.stage');
@@ -70,11 +74,12 @@ function start() {
     const camera = new T.OrthographicCamera(-1,1,1,-1,.1,100);
     const root = new T.Group();
     scene.add(root);
+    if (index >= 1 && index <= 3) lightProduct(scene,env);
     const key = new T.DirectionalLight(0xffeed7,3.6);
     key.position.set(-4,6,2);
     const rim = new T.DirectionalLight(0xffefdf,3.2);
     rim.position.set(2,3,-5);
-    scene.add(key,rim,new T.HemisphereLight(0xfff8f0,0xbfb7ad,1.22));
+    if (index===4) scene.add(key,rim,new T.HemisphereLight(0xfff8f0,0xbfb7ad,1.22));
     const update = build(root);
     return {section,stage,output,scene,camera,root,update,index,ctx:output.getContext('2d')};
   });
@@ -89,24 +94,34 @@ function start() {
     const ratio=Math.min(devicePixelRatio,1.5,1920/rect.width);
     const width=Math.round(rect.width*ratio), height=Math.round(rect.height*ratio);
     if (!width || !height) return;
+    // Static product frames stay on their own canvas until the view changes.
+    const selection = index===2 ? document.querySelector('#hardware [aria-pressed=true]') : null;
+    const spinning = selection && selection === selection.parentElement.firstElementChild && !motion.matches;
+    const idle = index===1 || (index===2 && !spinning);
+    if (idle && item.lastPart===selection && item.progress===p && Math.abs(item.pointer-x)<.004 &&
+        output.width===width && output.height===height) return;
+    item.lastPart=selection;
+    item.progress=p;
+    item.pointer=x;
     if (output.width!==width || output.height!==height) {
       output.width=width;
       output.height=height;
     }
     if (canvas.width!==width || canvas.height!==height) renderer.setSize(width,height,false);
     const aspect=width/height;
-    const span=[2, Math.max(7.2,7.9/aspect), Math.max(7,10.6/aspect),11.6/aspect,
+    const span=[2, Math.max(6.8,7.45/aspect), Math.max(8.75,10.55/aspect),Math.max(4.5,11.9/aspect),
       4*rect.height/document.querySelector('#archive img').offsetWidth][index];
     camera.left=-span*aspect/2;
     camera.right=-camera.left;
     camera.top=span/2;
     camera.bottom=-span/2;
     camera.updateProjectionMatrix();
-    const angle=[0,.77,0,.94,0][index];
+    const angle=[0,.73,0,.89,0][index];
     const center=index===1 ? .62 : 0;
     camera.position.set(0,center+Math.sin(angle)*14,Math.cos(angle)*14);
     camera.lookAt(0,center,0);
-    update(p,x,elapsed,aspect);
+
+    update(p,x,elapsed,aspect,camera);
     renderer.render(scene,camera);
     ctx.clearRect(0,0,width,height);
     ctx.drawImage(canvas,0,0);

@@ -61,11 +61,26 @@ main p { color: var(--ink); }
 #metrics div, .parts button { border-bottom: 1px solid var(--rule); padding: 13px 0; }
 .parts button { display: block; width: 100%; text-align: left; position: relative; }
 .parts [aria-pressed=true]::before { content: ""; position: absolute; left: -22px; top: 49%; width: 14px; height: 2px; background: var(--signal); }
-#cs, #links { background: radial-gradient(ellipse at 68% 34%,#433a32,#100f0f 71%); }
+#cs, #links {
+  background: radial-gradient(ellipse at 59% 22%, #544a40, #211d19 48%, #0d0c0c 80%);
+}
 #cs .page::before, #links .page::before {
-  content: ""; position: absolute; inset: 0; opacity: .42;
-  background: repeating-linear-gradient(52deg,#0004 0 1px,transparent 1px 3px),
-              repeating-linear-gradient(-52deg,#ffdba015 0 1px,transparent 1px 3px);
+  content: ""; position: absolute; inset: 0;
+  background: var(--fabric, none) repeat center / 340px,
+    radial-gradient(ellipse at 65% 12%,#665849,#27221f 47%,#0d0c0c 83%);
+  background-blend-mode: overlay;
+  opacity: .72;
+}
+#cs .page::after, #links .page::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(124deg,transparent 0 14%, #07060638 18% 23%,transparent 26% 42%);
+  opacity: .75;
+}
+#cs .stage, #links .stage { z-index: 1; }
+#cs canvas, #links canvas {
+  mask-image: linear-gradient(to right,transparent,#000 6% 94%,transparent),
+    linear-gradient(to bottom,transparent,#000 9% 91%,transparent);
+  mask-composite: intersect;
 }
 #top .stage::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -88,7 +103,19 @@ main p { color: var(--ink); }
 .keys { position: absolute; inset: 50% 7% auto; height: 15vw; transform: translateY(-80%); display: grid; grid-template-columns: repeat(5,1fr); }
 .keys a { display: grid; place-items: center; font: clamp(.7rem,1.65vw,2rem) var(--serif); text-shadow: 0 2px 4px #000; }
 .keys a:hover { color: white; }
-.keys a:active { transform: translateY(4px); }
+#links .stage:has(canvas) .keys { inset: 0; display: block; transform: none; height: 100%; }
+#links .stage:has(canvas) a {
+  position: absolute; width: 17%; height: min(14vw,49%);
+  transform: translate(-50%,-50%) rotate(-6deg) scaleY(.91);
+  font-size: 1.95vw;
+}
+#links .stage:has(canvas) a:hover { color: #fff7e7; text-shadow: 0 0 9px #ffffff85; }
+@media(max-width:760px) {
+  #links .stage:has(canvas) a { font-size: 2.94vw; }
+  #cs .page::after { opacity: .3; }
+  #cs .page::before { background-position: center top; }
+  #links .stage:has(canvas) a { height: 17vw; }
+}
 @media(max-width:760px) {
   nav { font-size: .82rem; padding-inline: 4vw; gap: 2.6vw; }
   .page { flex-direction: column; justify-content: center; align-items: stretch; padding: 64px 6vw 22px; }

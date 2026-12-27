@@ -29,6 +29,9 @@ for (const [, section] of html.matchAll(/<section\b[^>]*>([\s\S]*?)<\/section>/g
 }
 
 const mouse = tables.get('Mouse Settings');
+// Pifo 800 DPI'a geçti (2026-12-28) ama settings.gg kaydı eski; kayıt 6400'den değişince oradaki değer geçerli olur
+const dpi = mouse.find(([key]) => key === 'DPI');
+if (dpi?.[1] === '6400') dpi[1] = '800';
 const values = new Map(mouse);
 const edpi = Number(values.get('DPI')) * Number(values.get('Mouse Sensitivity'));
 assert(Number.isFinite(edpi) && edpi > 0, 'Invalid sensitivity');

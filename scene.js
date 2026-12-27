@@ -79,9 +79,10 @@ export function createScene(canvas) {
     uniforms: { time, power, tall },
     vertexShader: `attribute float key;uniform float time,power,tall;varying float l;varying float k;
       void main(){vec3 p=position;k=key;
-        p.y+=max(0.,sin(time*(1.4+key)+key*40.))*.5*step(.6,key);
         float a=atan(-p.x,-p.z);
-        float wave=pow(max(.5+.5*cos(a*2.-time*.32),0.),7.)+.7*pow(max(.5+.5*cos(a+time*.21+1.),0.),16.);
+        float mexican=pow(max(.5+.5*cos(a-time*.95),0.),40.);
+        p.y+=max(0.,sin(time*(4.2+key*2.)+key*40.))*1.5*step(.45,key)+mexican*5.;
+        float wave=pow(max(.5+.5*cos(a*2.-time*.9),0.),7.)+1.2*mexican;
         float stage=.5+.5*cos(a);
         l=(.045+.05*key+.12*wave+.035*stage)*smoothstep(.1,.9,power)*(1.15-p.y/330.);
         vec4 m=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*m;
@@ -143,8 +144,11 @@ export function createScene(canvas) {
       vertexShader: `varying vec2 u;varying float x;void main(){u=uv;x=instanceMatrix[3][0];gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);}`,
       fragmentShader: `uniform float time,power;uniform vec3 rose;varying vec2 u;varying float x;
         void main(){float on=smoothstep(.0,.3,power*1.3-abs(x)/220.);
-        float w=.5+.5*sin(abs(x)*.045-time*.9);
-        float l=(.2+.8*smoothstep(0.,1.,w))*mix(1.,.16,u.y)*(1.-pow(abs(u.x*2.-1.),6.));
+        float s=fract(sin(abs(x)*12.7)*437.5);
+        float beat=pow(.5+.5*cos(time*6.6),6.);
+        float level=.3+.45*abs(sin(time*(2.1+s*2.4)+s*6.3))+.3*beat;
+        float w=.5+.5*sin(abs(x)*.045-time*3.);
+        float l=(.1+.9*(1.-smoothstep(level-.04,level+.04,u.y)))*(.45+.55*w)*mix(1.,.3,u.y)*(1.-pow(abs(u.x*2.-1.),6.));
         gl_FragColor=vec4(rose*l*on*.8,1.);}`
     }), n), o = new THREE.Object3D();
     put(back, box(420, 128, 4), new THREE.MeshBasicMaterial({ color: '#030304' }), 0, 62, -6);
@@ -181,20 +185,26 @@ export function createScene(canvas) {
       vertexShader: `varying vec2 u;void main(){u=(uv-.5)*vec2(124.,70.);${VIEW}}`,
       fragmentShader: `varying vec2 u;uniform float time,power;uniform vec3 rose;
         float b(vec2 p,vec2 s){vec2 d=abs(p)-s;return 1.-smoothstep(-.12,.12,max(d.x,d.y));}
-        void main(){float t=mod(time,3.2);float kick=exp(-t*3.4)*step(.02,t);
-          float gap=6.+13.*kick;vec2 a=abs(u);
-          float c=max(b(a-vec2(gap+5.,0.),vec2(5.,.75)),b(a-vec2(0.,gap+5.),vec2(.75,5.)));
+        vec2 spot(float n){return (fract(sin(vec2(n,n+4.7)*vec2(12.9,78.2))*43758.5)-.5)*vec2(84.,38.);}
+        void main(){float n=floor(time/1.05),t=time-n*1.05,go=1.-pow(1.-clamp(t/.2,0.,1.),4.);
+          vec2 to=spot(n),q=u-mix(spot(n-1.),to,go);
+          float shot=t-.27;float kick=exp(-max(shot,0.)*9.)*step(0.,shot);
+          float gap=3.+7.*kick;vec2 a=abs(q);
+          float c=max(b(a-vec2(gap+3.5,0.),vec2(3.5,.6)),b(a-vec2(0.,gap+3.5),vec2(.6,3.5)));
           vec2 g=abs(fract(u/7.-.5)-.5)*7.;float grid=1.-smoothstep(.0,.16,min(g.x,g.y));
-          float ring=1.-smoothstep(.0,.35,abs(length(u)-(8.+t*26.)));
-          vec3 k=vec3(.040,.042,.05)*(1.-length(u)/110.)+vec3(.05)*grid*.7+rose*c+rose*ring*.28*exp(-t*1.6);
+          float live=1.-step(0.,shot);float dotT=(1.-smoothstep(2.6,2.9,length(u-to)))*live;
+          float next=(1.-smoothstep(2.6,2.9,length(u-spot(n+1.))))*step(.6,t)*.35;
+          float ring=(1.-smoothstep(.0,.5,abs(length(u-to)-(3.+shot*60.))))*step(0.,shot);
+          vec3 k=vec3(.040,.042,.05)*(1.-length(u)/110.)+vec3(.05)*grid*.7+vec3(.9,.91,.94)*(dotT+next)+rose*c+rose*ring*.7*exp(-shot*6.);
           gl_FragColor=vec4(k*smoothstep(.4,.7,power),1.);}`
     }), 0, 0);
     for (const x of [-50, 50]) put(g, box(.6, 200, .6), new THREE.MeshBasicMaterial({ color: '#17181c' }), x, 137, -3);
   }
 
-  // Kupa (163°)
+  // Kupa (163°), kendi ekseninde döner
+  let cup;
   {
-    const g = place(163, 92), metal = new THREE.ShaderMaterial({
+    const g = cup = place(163, 92), metal = new THREE.ShaderMaterial({
       uniforms: { power, time }, side: THREE.DoubleSide,
       vertexShader: 'varying vec3 n;varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;n=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*p;}',
       fragmentShader: `uniform float power,time;varying vec3 n;varying vec3 w;void main(){
@@ -224,8 +234,8 @@ export function createScene(canvas) {
     put(flag, new THREE.PlaneGeometry(105, 70, 60, 24), new THREE.ShaderMaterial({
       side: THREE.DoubleSide, uniforms: { map: { value: map }, time, power },
       vertexShader: `varying vec2 u;varying float s;uniform float time;void main(){u=uv;vec3 p=position;
-        float k=1.-uv.y*.85;p.z+=k*(2.6*sin(p.x*.085-time*.8)+1.2*sin(p.x*.17+p.y*.06-time*1.1));
-        s=k*(cos(p.x*.085-time*.8)*.22+cos(p.x*.17+p.y*.06-time*1.1)*.2);
+        float k=1.-uv.y*.85;p.z+=k*(3.*sin(p.x*.085-time*1.7)+1.4*sin(p.x*.17+p.y*.06-time*2.4));
+        s=k*(cos(p.x*.085-time*1.7)*.22+cos(p.x*.17+p.y*.06-time*2.4)*.2);
         gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
       fragmentShader: 'varying vec2 u;varying float s;uniform sampler2D map;uniform float power;void main(){gl_FragColor=vec4(texture2D(map,u).rgb*(.62+s*.7)*smoothstep(.3,.9,power),1.);}'
     }), 0, 0);
@@ -261,6 +271,25 @@ export function createScene(canvas) {
   }));
   lampPoints.frustumCulled = false; world.add(lampPoints);
 
+  // Tur tamamlanınca konfeti
+  const party = { value: 0 };
+  {
+    const p = [], k = [];
+    for (let i = 0; i < 900; i++) { const r = 70 + rnd() * 190; p.push((rnd() - .5) * r * 2, rnd() * 150, -r); k.push(rnd()); }
+    const confetti = new THREE.Points(geometry({ position: [p, 3], key: [k, 1] }), new THREE.ShaderMaterial({
+      uniforms: { time, party, tall },
+      vertexShader: `attribute float key;uniform float time,party,tall;varying float k;varying float a;
+        void main(){k=key;a=key*40.+time*(3.+key*5.);vec3 p=position;
+          p.y=mod(position.y-time*(16.+key*16.),150.);p.x+=sin(time*1.6+key*50.)*5.;
+          vec4 m=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*m;
+          gl_PointSize=step(key,party)*2.6*projectionMatrix[1][1]*tall*.5/-m.z;}`,
+      fragmentShader: `varying float k;varying float a;void main(){vec2 p=gl_PointCoord-.5;float c=cos(a),s=sin(a);
+        p=mat2(c,s,-s,c)*p;float flip=abs(cos(a*1.7));if(abs(p.x)>.34||abs(p.y)>.2*flip+.02)discard;
+        vec3 col=k<.5?vec3(1.,.56,.61):k<.85?vec3(.93,.94,.97):vec3(1.,.82,.62);gl_FragColor=vec4(col*(.35+.65*flip),1.);}`
+    }));
+    confetti.frustumCulled = false; confetti.renderOrder = 3; world.add(confetti);
+  }
+
   // Zeminde duran ad
   const nameCanvas = document.createElement('canvas');
   nameCanvas.width = 2048; nameCanvas.height = 960;
@@ -292,14 +321,18 @@ export function createScene(canvas) {
   // Cilalı siyah zemin: üst yarının panellere bölünmüş yansıması
   const target = new THREE.WebGLRenderTarget(4, 4, { samples: 4, type: THREE.HalfFloatType });
   const post = new THREE.Scene(), flat = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-  const floor = { map: { value: target.texture }, yaw: { value: 0 }, horizon: { value: HORIZON }, span: { value: new THREE.Vector2() }, dim: { value: 1 } };
+  const floor = { map: { value: target.texture }, yaw: { value: 0 }, horizon: { value: HORIZON }, span: { value: new THREE.Vector2() }, dim: { value: 1 }, blur: { value: 0 } };
   post.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
     depthTest: false, uniforms: floor,
     vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
-    fragmentShader: `varying vec2 u;uniform sampler2D map;uniform float yaw,horizon,dim;uniform vec2 span;
+    fragmentShader: `varying vec2 u;uniform sampler2D map;uniform float yaw,horizon,dim,blur;uniform vec2 span;
       float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
       void main(){vec3 c;
-        if(u.y>=horizon)c=texture2D(map,u).rgb;
+        if(u.y>=horizon){
+          if(abs(blur)<.0008)c=texture2D(map,u).rgb;
+          else{c=vec3(0.);float j=h(gl_FragCoord.xy)-.5;
+            for(int i=0;i<14;i++)c+=max(texture2D(map,vec2(u.x+blur*((float(i)+j)/13.-.5),u.y)).rgb,0.);c/=14.;}
+        }
         else{
           float d=horizon-u.y,q=d/horizon,tx=(u.x-.5)*2.*span.x;
           float dist=2.6/max(d*span.y,.004),a=yaw+atan(-tx);
@@ -311,7 +344,7 @@ export function createScene(canvas) {
           c=vec3(0.);float s=0.;
           for(int i=0;i<12;i++){float k=(float(i)+jit)/11.-.5;float g=1.-abs(k)*1.3;
             float yy=horizon+d*(1.+tilt.y*.05+k*.34*near)+.001;
-            float x=u.x+tilt.x*.012+sin(float(i)*2.4)*.0045*q;
+            float x=u.x+tilt.x*.012+sin(float(i)*2.4)*.0045*q+blur*(fract(float(i)*.618+jit)-.5);
             c+=max(texture2D(map,vec2(x,clamp(yy,horizon+.0015,.998))).rgb,0.)*g;s+=g;}
           c/=s;
           c*=mix(.62,.05,smoothstep(0.,.78,q))*(1.+(h(id+3.1)-.5)*.22*near);
@@ -324,7 +357,7 @@ export function createScene(canvas) {
         gl_FragColor=vec4(pow(max(c,0.),vec3(.92)),1.);}`
   })));
 
-  let yaw = 0, dim = 1, sway = 0, lift = 0, frozen = false, quality = 1;
+  let yaw = 0, dim = 1, sway = 0, lift = 0, frozen = false, quality = 1, speed = 0, baseFov = 50;
   function resize() {
     const w = innerWidth, h = innerHeight, dpr = Math.min(devicePixelRatio || 1, w < 800 ? 2 : 1.5) * quality;
     renderer.setPixelRatio(dpr); renderer.setSize(w, h, false);
@@ -334,12 +367,13 @@ export function createScene(canvas) {
     camera.aspect = w / h;
     // Dar ekranda ad sığsın diye yatay açıyı en az 44° tut
     const hfov = Math.min(84, Math.max(44, 46 * camera.aspect ** .95));
-    camera.fov = 2 * Math.atan(Math.tan(hfov * RAD / 2) / camera.aspect) / RAD;
+    baseFov = 2 * Math.atan(Math.tan(hfov * RAD / 2) / camera.aspect) / RAD;
     const fit = NAME_R / 330 * Math.min(1, Math.tan(hfov * RAD / 2) * 330 * 2 * .86 / 200);
     name.scale.setScalar(fit);
     name.position.copy(at(0, NAME_R, (93.75 / 2 - 1.2) * fit));
   }
   function render() {
+    camera.fov = baseFov * (1 + .1 * Math.min(1, Math.abs(speed) / 260)); // hızlanınca görüş açılır
     camera.rotation.set(0, (yaw + sway) * RAD, 0);
     camera.updateProjectionMatrix();
     const hz = HORIZON + lift;
@@ -348,9 +382,12 @@ export function createScene(canvas) {
     floor.yaw.value = (yaw + sway) * RAD; floor.horizon.value = hz; floor.dim.value = dim;
     const ty = Math.tan(camera.fov * RAD / 2);
     floor.span.value.set(ty * camera.aspect, ty * 2);
+    // 1/90 sn enstantane
+    floor.blur.value = Math.max(-.16, Math.min(.16, speed * RAD / 90 / (2 * Math.atan(ty * camera.aspect))));
+    cup.rotation.y = 163 * RAD + time.value * .55;
     for (const { m, h, k } of beams) {
-      const t = time.value * .22;
-      m.rotation.set(-.35 + .5 * Math.sin(t + k), h * RAD, .55 * Math.sin(t * .8 + k * 2));
+      const t = time.value * .75;
+      m.rotation.set(-.35 + .55 * Math.sin(t + k), h * RAD, .65 * Math.sin(t * .8 + k * 2));
     }
     renderer.setRenderTarget(target); renderer.render(world, camera);
     renderer.setRenderTarget(null); renderer.render(post, flat);
@@ -361,7 +398,9 @@ export function createScene(canvas) {
     resize() { resize(); render(); },
     lighter() { if (quality > .5) { quality *= .8; resize(); } },
     frame(dt, state) {
-      time.value += dt;
+      speed = state.speed || 0;
+      time.value += dt * (1 + Math.min(1.6, Math.abs(speed) / 90)); // kaydırdıkça salon coşar
+      party.value = Math.min(1, Math.max(0, (state.yaw - 318) / 36));
       power.value = state.power; lit.value = state.lit;
       ({ yaw, dim, sway, lift, frozen } = state);
       render();

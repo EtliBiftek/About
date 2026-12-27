@@ -6,6 +6,21 @@ const tr = (n, digits) => n.toFixed(digits).replace('.', ',');
 const say = text => { $('#durum').textContent = text; };
 root.classList.add('js');
 
+/* Sayılar ekrana girince sıfırdan sayar */
+function setNumber(el, value, unit = '') {
+  el.dataset.v = value; el.dataset.u = unit;
+  if (!el.counting) el.textContent = value.replace('.', ',') + unit;
+}
+function countUp(el) {
+  const start = performance.now();
+  el.counting = true;
+  requestAnimationFrame(function step(now) {
+    const { v, u } = el.dataset, t = Math.min(1, Math.max(0, (now - start) / 750));
+    el.textContent = tr(Number(v) * (1 - (1 - t) ** 4), v.split('.')[1]?.length ?? 0) + u;
+    if (t < 1) requestAnimationFrame(step); else el.counting = false;
+  });
+}
+
 /* CS2 ayarları: settings.json, settings.gg'den 15 dakikada bir eşitlenir */
 let fullTurn = 41.56; // 360° için cm
 const TR = {
@@ -53,9 +68,9 @@ function renderSettings(data) {
   const mouse = new Map(data.groups.find(([g]) => g === 'Mouse')[1]);
   const cm = 360 * 2.54 / (Number(mouse.get('eDPI')) * Number(mouse.get('m_yaw')));
   if (Number.isFinite(cm) && cm > 0) fullTurn = cm;
-  $('#turCm').textContent = tr(fullTurn, 2) + ' cm';
+  setNumber($('#turCm'), fullTurn.toFixed(2), ' cm');
   root.style.setProperty('--cm', fullTurn > 12 ? fullTurn / 10 : fullTurn); // uzun cetvelde büyük çizgi 10 cm
-  for (const dd of $$('#rakamlar dd')) dd.textContent = mouse.get(dd.dataset.key).replace('.', ',');
+  for (const dd of $$('#rakamlar dd')) setNumber(dd, mouse.get(dd.dataset.key));
   for (const b of $$('.copy')) $('code', b).textContent = data[b.dataset.copy];
   tabs.replaceChildren(...data.groups.map(([group], n) => {
     const tab = document.createElement('button');
@@ -123,16 +138,17 @@ function pick(n) {
   swap = setTimeout(() => {
     $('img', figure).src = `img/${slot.replace(/\d/, '')}.webp`;
     figure.classList.remove('swap');
-  }, 220);
+  }, 110);
 }
 items.forEach((li, n) => {
+  li.style.setProperty('--i', n);
   li.onpointerenter = () => { hands = true; pick(n); };
   li.onfocusin = () => { hands = true; pick(n); };
 });
 pick(0);
 let boardSeen = false;
 new IntersectionObserver(([e]) => { boardSeen = e.isIntersecting; }, { threshold: .4 }).observe(board);
-if (!calm) setInterval(() => { if (boardSeen && !hands && !document.hidden) pick((picked + 1) % items.length); }, 2600);
+if (!calm) setInterval(() => { if (boardSeen && !hands && !document.hidden) pick((picked + 1) % items.length); }, 1700);
 
 /* Belgeler */
 const dialog = $('dialog');
@@ -148,11 +164,36 @@ dialog.onclick = e => {
   if (e.target === dialog && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dialog.close();
 };
 
+/* Anakart imlece doğru yatar */
+if (!calm) {
+  const pc = $('.pc');
+  pc.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = board.getBoundingClientRect();
+    board.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 14 + 'deg');
+    board.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 12 + 'deg');
+  }, { passive: true });
+  pc.addEventListener('pointerleave', () => { board.style.setProperty('--rx', '0deg'); board.style.setProperty('--ry', '0deg'); });
+}
+
+/* Başlıklar kelime kelime yükselir */
+for (const h of $$('h2[data-reveal]')) {
+  let n = 0;
+  const wrap = node => {
+    const out = document.createElement('span'), inner = document.createElement('span');
+    out.className = 'word'; inner.style.setProperty('--w', n++); inner.append(node); out.append(inner);
+    return out;
+  };
+  h.replaceChildren(...[...h.childNodes].flatMap(node => node.nodeType === 3
+    ? node.data.split(/(\s+)/).filter(Boolean).map(s => s.trim() ? wrap(s) : ' ') : [wrap(node)]));
+}
+
 /* Girişler ve camdaki ışık */
 const seen = new IntersectionObserver(list => {
   list.filter(e => e.isIntersecting).forEach((e, n) => {
     e.target.style.setProperty('--n', Math.min(n, 5));
     e.target.classList.add('in');
+    if (!calm) for (const el of $$('#turCm, #rakamlar dd', e.target)) countUp(el);
     seen.unobserve(e.target);
   });
 }, { rootMargin: '0px 0px -8% 0px' });
@@ -194,6 +235,26 @@ function drawRuler(angle) {
 new ResizeObserver(measure).observe(document.body);
 measure();
 
+/* Menü: hedef bölüme tek hamlede savrul */
+let flight = 0;
+for (const a of $$('a[href^="#"]')) a.onclick = e => {
+  e.preventDefault();
+  const to = $(a.hash), from = scrollY, id = ++flight, start = performance.now();
+  const end = Math.min(root.scrollHeight - innerHeight, to.getBoundingClientRect().top + from);
+  const time = 520 + Math.min(480, Math.abs(end - from) / 9);
+  history.pushState(null, '', a.hash);
+  to.tabIndex = -1;
+  to.focus({ preventScroll: true });
+  if (calm) { scrollTo(0, end); return; }
+  requestAnimationFrame(function step(now) {
+    if (id !== flight) return;
+    const t = clamp((now - start) / time);
+    scrollTo(0, from + (end - from) * (t < .5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2));
+    if (t < 1) requestAnimationFrame(step);
+  });
+};
+for (const type of ['wheel', 'touchstart', 'keydown']) addEventListener(type, () => { flight++; }, { passive: true });
+
 /* Sahne */
 const canvas = $('#arena');
 let scene;
@@ -205,7 +266,7 @@ try {
 }
 
 let yaw = look().angle, dim = 1, sway = 0, lift = 0, px = 0, py = 0;
-let trying = false, tryAngle = 0, tryX = 0;
+let trying = false, tryAngle = 0, tryX = 0, kick = 0, speed = 0, shown;
 const state = { power: 1, lit: 1, yaw, dim, sway: 0, lift: 0, frozen: calm };
 
 if (calm || !scene) {
@@ -226,7 +287,7 @@ if (calm || !scene) {
   const start = performance.now();
   let last = start, slow = 0;
   const tick = now => {
-    const dt = Math.min(.05, (now - last) / 1000), t = (now - start) / 1000, k = 1 - Math.exp(-dt * 6);
+    const dt = Math.min(.05, (now - last) / 1000), t = (now - start) / 1000, k = 1 - Math.exp(-dt * 11);
     // Yavaş ekran kartında çözünürlüğü kademeli düşür
     slow = now - last > 24 && now - last < 200 ? slow + 1 : Math.max(0, slow - 1);
     if (slow > 45) { slow = 0; scene.lighter(); }
@@ -236,13 +297,30 @@ if (calm || !scene) {
     dim += ((trying ? 1 : to.dim) - dim) * k;
     sway += ((trying ? 0 : -px * 3) - sway) * k * .5;
     lift += ((trying ? 0 : py * .012) - lift) * k * .5;
+    kick *= Math.exp(-dt * 13);
     if (!trying && tryAngle) { tryAngle -= tryAngle * k; if (Math.abs(tryAngle) < .01) tryAngle = 0; }
-    scene.frame(dt, { power: ease(clamp(t / 2.4)), lit: clamp((t - .9) / 1.3), yaw: yaw + tryAngle, dim, sway, lift, frozen: false });
+    // Açılış: kamera yarım tur savrulup adın üstünde durur
+    const angle = yaw + tryAngle - 170 * (1 - clamp(t / 1.5)) ** 5;
+    if (dt > 0) speed += ((shown === undefined ? 0 : (angle - shown) / dt) - speed) * Math.min(1, dt * 30);
+    shown = angle;
+    scene.frame(dt, { power: ease(clamp(t / 1.1)), lit: clamp((t - .45) / .7), yaw: angle, speed, dim, sway, lift: lift - kick * .022, frozen: false });
     drawRuler(yaw);
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
 }
+
+/* Boşluğa tıklayınca ateş */
+addEventListener('pointerdown', e => {
+  if (calm || e.button || e.pointerType !== 'mouse') return;
+  if (!trying && e.target.closest('a, button, input, label, dialog, .glass, .board, .parts')) return;
+  kick = 1;
+  const hit = document.createElement('i');
+  hit.className = 'hit';
+  hit.style.translate = trying ? `${innerWidth / 2}px ${innerHeight / 2}px` : `${e.clientX}px ${e.clientY}px`;
+  hit.onanimationend = () => hit.remove();
+  document.body.append(hit);
+});
 
 /* Hassasiyet denemesi: aynı santim, ziyaretçinin DPI'ında aynı açı */
 $('#dene').onclick = async () => {

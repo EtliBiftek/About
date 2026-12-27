@@ -3,97 +3,204 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#100f0f">
-  <title>PIFO — Counter-Strike 2</title>
-  <link rel="preload" href="istanbul.webp" as="image">
-  <link rel="stylesheet" href="theme.css">
-  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <title>Pifo</title>
+  <meta name="description" content="Pifo: CS2 ayarları, bilgisayarı ve bağlantıları">
+  <meta property="og:title" content="Pifo">
+  <meta property="og:description" content="CS2 ayarlarım ve bilgisayarım">
+  <meta property="og:image" content="https://etlibiftek.github.io/About/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8'/%3E%3Cpath d='M15 5h2v8h-2zM15 19h2v8h-2zM5 15h8v2H5zM19 15h8v2h-8z' fill='%23ff9da6'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="modulepreload" href="scene.js">
+  <link rel="modulepreload" href="vendor/three/three.module.min.js">
 </head>
 <body>
-<nav aria-label="Bölümler">
-  <a href="#top">PIFO</a>
-  <a href="#cs">CS2</a>
-  <a href="#hardware">Donanım</a>
-  <a href="#links">Bağlantılar</a>
-  <a href="#archive">Atatürk</a>
+<svg style="display:none">
+  <symbol id="i-x-logo" viewBox="0 0 256 256"><path d="M215,219.85a8,8,0,0,1-7,4.15H160a8,8,0,0,1-6.75-3.71l-40.49-63.63L53.92,221.38a8,8,0,0,1-11.84-10.76l61.77-68L41.25,44.3A8,8,0,0,1,48,32H96a8,8,0,0,1,6.75,3.71l40.49,63.63,58.84-64.72a8,8,0,0,1,11.84,10.76l-61.77,67.95,62.6,98.38A8,8,0,0,1,215,219.85Z"/></symbol>
+  <symbol id="i-youtube-logo" viewBox="0 0 256 256"><path d="M234.33,69.52a24,24,0,0,0-14.49-16.4C185.56,39.88,131,40,128,40s-57.56-.12-91.84,13.12a24,24,0,0,0-14.49,16.4C19.08,79.5,16,97.74,16,128s3.08,48.5,5.67,58.48a24,24,0,0,0,14.49,16.41C69,215.56,120.4,216,127.34,216h1.32c6.94,0,58.37-.44,91.18-13.11a24,24,0,0,0,14.49-16.41c2.59-10,5.67-28.22,5.67-58.48S236.92,79.5,234.33,69.52Zm-73.74,65-40,28A8,8,0,0,1,108,156V100a8,8,0,0,1,12.59-6.55l40,28a8,8,0,0,1,0,13.1Z"/></symbol>
+  <symbol id="i-twitch-logo" viewBox="0 0 256 256"><path d="M208,32H48A16,16,0,0,0,32,48V192a16,16,0,0,0,16,16H64v32a8,8,0,0,0,13.12,6.15L122.9,208h42.2a16,16,0,0,0,10.25-3.71l42.89-35.75A15.93,15.93,0,0,0,224,156.25V48A16,16,0,0,0,208,32ZM128,136a8,8,0,0,1-16,0V88a8,8,0,0,1,16,0Zm48,0a8,8,0,0,1-16,0V88a8,8,0,0,1,16,0Z"/></symbol>
+  <symbol id="i-github-logo" viewBox="0 0 256 256"><path d="M216,104v8a56.06,56.06,0,0,1-48.44,55.47A39.8,39.8,0,0,1,176,192v40a8,8,0,0,1-8,8H104a8,8,0,0,1-8-8V216H72a40,40,0,0,1-40-40A24,24,0,0,0,8,152a8,8,0,0,1,0-16,40,40,0,0,1,40,40,24,24,0,0,0,24,24H96v-8a39.8,39.8,0,0,1,8.44-24.53A56.06,56.06,0,0,1,56,112v-8a58.14,58.14,0,0,1,7.69-28.32A59.78,59.78,0,0,1,69.07,28,8,8,0,0,1,76,24a59.75,59.75,0,0,1,48,24h24a59.75,59.75,0,0,1,48-24,8,8,0,0,1,6.93,4,59.74,59.74,0,0,1,5.37,47.68A58,58,0,0,1,216,104Z"/></symbol>
+  <symbol id="i-envelope-simple" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-8,144H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 256 256"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32Zm-8,128H176V88a8,8,0,0,0-8-8H96V48H208Z"/></symbol>
+  <symbol id="i-crosshair-simple" viewBox="0 0 256 256"><path d="M176,136h23.54A72.11,72.11,0,0,1,136,199.54V176a8,8,0,0,0-16,0v23.54A72.11,72.11,0,0,1,56.46,136H80a8,8,0,0,0,0-16H56.46A72.11,72.11,0,0,1,120,56.46V80a8,8,0,0,0,16,0V56.46A72.11,72.11,0,0,1,199.54,120H176a8,8,0,0,0,0,16Zm56-8A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol>
+  <symbol id="i-arrow-square-out" viewBox="0 0 256 256"><path d="M192,136v72a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V80A16,16,0,0,1,48,64h72a8,8,0,0,1,0,16H48V208H176V136a8,8,0,0,1,16,0Zm32-96a8,8,0,0,0-8-8H152a8,8,0,0,0-5.66,13.66L172.69,72l-42.35,42.34a8,8,0,0,0,11.32,11.32L184,83.31l26.34,26.35A8,8,0,0,0,224,104Z"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></symbol>
+</svg>
+<canvas id="arena" aria-hidden="true"></canvas>
+
+<nav class="nav" aria-label="Bölümler">
+  <a class="logo" href="#ust">Pifo</a>
+  <div class="links">
+    <a href="#cs2">CS2</a>
+    <a href="#donanim">Donanım</a>
+    <a href="#ataturk">Atatürk</a>
+    <a href="#baglantilar">Bağlantılar</a>
+  </div>
 </nav>
+
 <main>
-  <section id="top">
-    <div class="page">
-      <div class="stage" aria-hidden="true"></div>
-      <header>
-        <h1>PIFO</h1>
-        <p class="meta">Counter-Strike 2 &nbsp;/&nbsp; Türkiye</p>
-        <p class="intro">Kendim için Counter-Strike 2 oynuyorum. Kim bilir, belki bir gün Eternal Fire için oynarım.</p>
-        <a class="action" href="#cs">CS2 ayarlarım <span>↓</span></a>
-      </header>
-    </div>
-  </section>
-  <section id="cs">
-    <div class="page">
-      <div class="stage" aria-hidden="true"></div>
-      <div class="copy">
-        <h2>Hassasiyet</h2>
-        <p id="distance"></p>
-        <dl id="metrics"></dl>
-        <button class="action" data-panel="cs2Panel">Tüm CS2 ayarları <span>↗</span></button>
+  <section id="ust" class="scene" data-aci="0">
+    <h1>Pifo</h1>
+    <div class="hero-copy">
+      <p>Kendim için Counter-Strike 2 oynuyorum. Kim bilir, belki bir gün Eternal Fire için oynarım.</p>
+      <div class="actions">
+        <a class="btn primary" href="#cs2">CS2 ayarlarım</a>
+        <a class="btn" href="#baglantilar">Bağlantılar</a>
       </div>
     </div>
   </section>
-  <section id="hardware">
-    <div class="page">
-      <div class="stage" aria-hidden="true"></div>
-      <div class="copy">
-        <h2>Donanım</h2>
-        <div class="parts">
-          <button aria-pressed="true">GeForce RTX 3070</button>
-          <button aria-pressed="false">Ryzen 5 5600</button>
-          <button aria-pressed="false">16 GB DDR4</button>
-        </div>
-        <button class="action" data-panel="pcPanel">Tüm parçalar <span>↗</span></button>
+
+  <section id="cs2" data-aci="90">
+    <header class="scene">
+      <h2 data-reveal>Tam tur <span id="turCm">41,56 cm</span></h2>
+      <p data-reveal>CS2’de 360° dönmek için fareyi bu kadar kaydırıyorum. Bu sayfa da baştan sona aynı turu atıyor.</p>
+      <div class="try" data-reveal>
+        <fieldset>
+          <legend>Farenin DPI’ı</legend>
+          <label><input type="radio" name="dpi" value="400"><span>400</span></label>
+          <label><input type="radio" name="dpi" value="800" checked><span>800</span></label>
+          <label><input type="radio" name="dpi" value="1600"><span>1600</span></label>
+          <label><input type="radio" name="dpi" value="3200"><span>3200</span></label>
+          <label><input type="radio" name="dpi" value="6400"><span>6400</span></label>
+        </fieldset>
+        <button class="btn primary" id="dene"><svg class="i"><use href="#i-crosshair-simple"/></svg><span>Benim hassasiyetimle dön</span></button>
+      </div>
+    </header>
+    <div class="wrap cs">
+      <div class="figures">
+        <dl id="rakamlar">
+          <div data-reveal><dt>DPI</dt><dd data-key="DPI">800</dd></div>
+          <div data-reveal><dt>Hassasiyet</dt><dd data-key="Mouse Sensitivity">1,25</dd></div>
+          <div data-reveal><dt>eDPI</dt><dd data-key="eDPI">1000</dd></div>
+        </dl>
+        <button class="copy glass" data-copy="crosshair" data-reveal><span>Nişangah kodu</span><code></code><svg class="i"><use href="#i-copy"/></svg></button>
+        <button class="copy glass" data-copy="launch" data-reveal><span>Başlatma seçenekleri</span><code></code><svg class="i"><use href="#i-copy"/></svg></button>
+        <a class="quiet" href="https://settings.gg/user/1529450159/cs2" target="_blank" rel="noopener" data-reveal>settings.gg profilim<svg class="i"><use href="#i-arrow-square-out"/></svg></a>
+      </div>
+      <div class="glass panel" data-reveal>
+        <div class="tabs" id="ayarSekme" role="tablist" aria-label="Ayar grupları"></div>
+        <dl class="rows" id="ayarlar" role="tabpanel" tabindex="0"><div><dt>Ayarlar yükleniyor</dt></div></dl>
       </div>
     </div>
   </section>
-  <section id="links">
-    <div class="page">
-      <div class="keyboard">
-        <h2>Bağlantılar</h2>
-        <div class="stage">
-          <div class="keys">
-            <a href="https://x.com/PIFOcsgo" target="_blank" rel="noopener">X</a>
-            <a href="https://www.youtube.com/@etlibiftek" target="_blank" rel="noopener">YouTube</a>
-            <a href="https://www.twitch.tv/etlibiftek" target="_blank" rel="noopener">Twitch</a>
-            <a href="https://github.com/EtliBiftek?tab=repositories" target="_blank" rel="noopener">GitHub</a>
-            <a id="email" href="mailto:official.pifo@gmail.com" title="official.pifo@gmail.com">E-posta</a>
-          </div>
+
+  <section id="donanim" data-aci="180">
+    <header class="scene">
+      <h2 data-reveal>Bu masada RTX 3070 ve Ryzen 5 5600 var</h2>
+    </header>
+    <div class="wrap pc" data-reveal>
+      <div class="board" id="kart">
+        <img class="base" src="img/board.webp" width="978" height="790" alt="Gigabyte B550 Gaming X V2 anakart" loading="lazy">
+        <img class="lit" src="img/board.webp" width="978" height="790" alt="" loading="lazy">
+        <figure class="part glass" aria-hidden="true"><img alt="" src="img/gpu.webp"></figure>
+      </div>
+      <ul class="parts" id="parcalar">
+        <li data-slot="gpu"><a href="https://www.amazon.de/Gigabyte-GeForce-3070-Gaming-Grafikkarte/dp/B08KHL21CV" target="_blank" rel="noopener"><small>Ekran kartı</small><b>Gigabyte GeForce RTX 3070 Gaming OC 8G</b><svg class="i"><use href="#i-arrow-square-out"/></svg></a></li>
+        <li data-slot="cpu"><a href="https://www.amazon.com/AMD-5600-12-Thread-Unlocked-Processor/dp/B09VCHR1VH" target="_blank" rel="noopener"><small>İşlemci</small><b>AMD Ryzen 5 5600</b><svg class="i"><use href="#i-arrow-square-out"/></svg></a></li>
+        <li data-slot="board"><a href="https://www.amazon.co.uk/Gigabyte-B550-GAMING-V2-Motherboard/dp/B08K16S4K1" target="_blank" rel="noopener"><small>Anakart</small><b>Gigabyte B550 Gaming X V2</b><svg class="i"><use href="#i-arrow-square-out"/></svg></a></li>
+        <li data-slot="ram"><a href="https://www.amazon.com/Lexar-3200MT-Desktop-Heatsink-LD4U08G32C16LG-RUD/dp/B0CGR5WY8R" target="_blank" rel="noopener"><small>Bellek</small><b>Lexar Thor 16 GB (2×8) DDR4 3200 MHz</b><svg class="i"><use href="#i-arrow-square-out"/></svg></a></li>
+        <li data-slot="ssd1"><a href="https://www.amazon.co.uk/goodram-PX600-1000GB-PCIe-2280/dp/B0CB1QBGXW" target="_blank" rel="noopener"><small>SSD 1</small><b>Goodram PX600 1 TB NVMe</b><svg class="i"><use href="#i-arrow-square-out"/></svg></a></li>
+        <li data-slot="ssd2"><a href="https://www.amazon.co.uk/goodram-PX600-1000GB-PCIe-2280/dp/B0CB1QBGXW" target="_blank" rel="noopener"><small>SSD 2</small><b>Goodram PX600 1 TB NVMe</b><svg class="i"><use href="#i-arrow-square-out"/></svg></a></li>
+        <li data-slot="cooler"><a href="https://www.amazon.com/s?k=Thermalright+Assassin+X+120+R+Digital+ARGB" target="_blank" rel="noopener"><small>Soğutucu</small><b>Thermalright Assassin X 120 R Digital ARGB</b><svg class="i"><use href="#i-arrow-square-out"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="ataturk" data-aci="270">
+    <div class="wrap ata">
+      <img src="img/ataturk.webp" width="732" height="987" alt="Mustafa Kemal Atatürk, 1930’lar" loading="lazy" data-reveal>
+      <div>
+        <h2 data-reveal>Mustafa Kemal Atatürk</h2>
+        <p class="years" data-reveal>1881 – 1938</p>
+        <p data-reveal>Egemenlik kayıtsız şartsız milletindir</p>
+        <div class="actions" data-reveal>
+          <button class="btn primary" data-belge="hayat">Hayatı</button>
+          <button class="btn" data-belge="dusunce">Düşünceleri</button>
+          <button class="btn" data-belge="hitabe">Gençliğe Hitabe</button>
+          <button class="btn" data-belge="mars">İstiklal Marşı</button>
         </div>
+        <a class="quiet" href="https://commons.wikimedia.org/wiki/File:Ataturk1930s.jpg" target="_blank" rel="noopener" data-reveal>Fotoğraf: Wikimedia Commons<svg class="i"><use href="#i-arrow-square-out"/></svg></a>
       </div>
     </div>
   </section>
-  <section id="archive">
-    <div class="page">
-      <div class="stage"><img src="ataturk.jpg" alt="Mustafa Kemal Atatürk, 1930&#8217;lar"></div>
-      <div class="copy">
-        <h2>Mustafa Kemal<br>Atatürk</h2>
-        <p class="meta">1881 — 1938</p>
-        <div class="parts">
-          <button data-panel="ataturkPanel">Hayatı ve düşünceleri</button>
-          <button data-panel="ataturkPanel" data-document="1">Gençliğe Hitabe</button>
-          <button data-panel="ataturkPanel" data-document="0">İstiklal Marşı</button>
-        </div>
-        <a class="credit" href="https://commons.wikimedia.org/wiki/File:Ataturk1930s.jpg" target="_blank" rel="noopener">Fotoğraf · Wikimedia Commons ↗</a>
+
+  <section id="baglantilar" class="scene" data-aci="360">
+    <h2 class="sr">Bağlantılar</h2>
+    <div class="hero-copy">
+      <p data-reveal>Tur tamam, başladığın yerdesin. Beni buralarda bulursun.</p>
+      <div class="glass dock" data-reveal>
+        <a href="https://x.com/PIFOcsgo" target="_blank" rel="noopener"><svg class="i"><use href="#i-x-logo"/></svg>X</a>
+        <a href="https://www.youtube.com/@etlibiftek" target="_blank" rel="noopener"><svg class="i"><use href="#i-youtube-logo"/></svg>YouTube</a>
+        <a href="https://www.twitch.tv/etlibiftek" target="_blank" rel="noopener"><svg class="i"><use href="#i-twitch-logo"/></svg>Twitch</a>
+        <a href="https://github.com/EtliBiftek?tab=repositories" target="_blank" rel="noopener"><svg class="i"><use href="#i-github-logo"/></svg>GitHub</a>
+        <a id="eposta" href="mailto:official.pifo@gmail.com"><svg class="i"><use href="#i-envelope-simple"/></svg><span>E-posta</span></a>
       </div>
     </div>
   </section>
 </main>
-<dialog>
-  <button class="close" aria-label="Kapat" autofocus>×</button>
-  <section id="cs2Panel"></section>
-  <div id="dynamicPanels"></div>
+
+<div class="ruler" aria-hidden="true"><div class="ticks"></div><i></i><output id="cetvel">0,00 cm</output></div>
+<div class="trial" aria-hidden="true"><i class="xhair"></i><b id="denemeAci">0°</b><span id="denemeCm">0,00 cm</span><small>Çıkmak için Esc</small></div>
+<p class="sr" role="status" id="durum"></p>
+
+<dialog aria-labelledby="belgeBaslik">
+  <header><h2 id="belgeBaslik"></h2><button class="btn" id="kapat">Kapat</button></header>
+  <article id="hayat" data-baslik="Hayatı">
+    <p>Mustafa Kemal Atatürk; asker, devlet adamı, düşünce ve reform insanı, Türkiye Cumhuriyeti'nin kurucusu ve ilk Cumhurbaşkanıdır. Hayatı yalnızca savaş meydanlarından ibaret değildir; eğitimden hukuka, ekonomiden kültüre, kadın haklarından dil ve tarih çalışmalarına kadar Türkiye'nin modernleşme sürecinin merkezinde yer almıştır.</p>
+    <ol class="timeline">
+      <li><time>1881</time><h3>Selanik'te doğdu</h3><p>Mustafa, Ali Rıza Efendi ile Zübeyde Hanım'ın çocuğu olarak Selanik'te dünyaya geldi. Çok kültürlü bir liman şehri olan Selanik, onun erken yaşta farklı fikirlerle karşılaşmasına ortam hazırladı.</p></li>
+      <li><time>1890'lar</time><h3>Askerî eğitime yöneldi</h3><p>Selanik Askerî Rüştiyesi'nde matematik öğretmeninin verdiği “Kemal” adıyla Mustafa Kemal olarak anılmaya başladı. Manastır Askerî İdadisi, Harp Okulu ve Harp Akademisi eğitimleri onu kurmay subaylığa hazırladı.</p></li>
+      <li><time>1905</time><h3>Kurmay Yüzbaşı</h3><p>Harp Akademisi'nden mezun oldu. Şam'daki 5. Ordu'da göreve başladı. Osmanlı İmparatorluğu'nun siyasî ve askerî sorunlarını sahada gözlemledi.</p></li>
+      <li><time>1911 – 1912</time><h3>Trablusgarp</h3><p>İtalyan işgaline karşı bölgede yerel direnişin örgütlenmesinde görev aldı. Tobruk ve Derne çevresindeki faaliyetleri, onun savaş alanındaki ilk önemli deneyimleri arasındadır.</p></li>
+      <li><time>1915</time><h3>Çanakkale</h3><p>19. Tümen komutanı olarak Arıburnu, Conkbayırı ve Anafartalar'da kritik sorumluluklar üstlendi. Çanakkale, onun Osmanlı kamuoyunda geniş ölçekte tanınmasını sağlayan dönüm noktası oldu.</p></li>
+      <li><time>1916 – 1918</time><h3>Doğu ve Suriye cepheleri</h3><p>Kafkas Cephesi'nde Muş ve Bitlis'in geri alınmasında görev aldı; ardından Suriye-Filistin hattında üst düzey komutanlık yaptı. Savaşın sonunda Osmanlı'nın askerî ve siyasî durumunu yakından değerlendirdi.</p></li>
+      <li><time>19 Mayıs 1919</time><h3>Samsun'a çıkış</h3><p>9. Ordu Müfettişi olarak Samsun'a çıktı. Bu tarih, Millî Mücadele'nin örgütlü başlangıcının sembolü kabul edilir.</p></li>
+      <li><time>1919</time><h3>Amasya · Erzurum · Sivas</h3><p>Amasya Genelgesi ile millî egemenlik fikrini açık biçimde ortaya koydu. Erzurum ve Sivas kongrelerinde bölgesel direnişlerin ortak bir millî hareket altında birleşmesine öncülük etti.</p></li>
+      <li><time>23 Nisan 1920</time><h3>Türkiye Büyük Millet Meclisi</h3><p>Ankara'da TBMM açıldı. Mustafa Kemal Meclis Başkanı seçildi. Böylece Millî Mücadele, meşruiyetini temsilî bir meclis üzerinden yürütmeye başladı.</p></li>
+      <li><time>1921</time><h3>Sakarya Meydan Muharebesi</h3><p>Başkomutan olarak ordunun sevk ve idaresinde belirleyici rol oynadı. Zaferden sonra kendisine Mareşal rütbesi ve Gazi unvanı verildi.</p></li>
+      <li><time>26 Ağustos – 9 Eylül 1922</time><h3>Büyük Taarruz</h3><p>Başkomutanlık Meydan Muharebesi ile Yunan ordusunun ana kuvvetleri yenildi; Türk ordusu İzmir'e ulaştı. Askerî mücadele fiilen sonuçlandı.</p></li>
+      <li><time>24 Temmuz 1923</time><h3>Lozan Antlaşması</h3><p>Yeni Türk devletinin uluslararası alandaki egemenliği ve sınırlarının büyük bölümü Lozan Barış Antlaşması ile tanındı.</p></li>
+      <li><time>29 Ekim 1923</time><h3>Cumhuriyet ilan edildi</h3><p>Türkiye Cumhuriyeti ilan edildi ve Mustafa Kemal ilk Cumhurbaşkanı seçildi. Devlet yapısının merkezine millî egemenlik ilkesi yerleştirildi.</p></li>
+      <li><time>1924 – 1937</time><h3>Reformlar dönemi</h3><p>Eğitim birliği, hukuk sisteminin laikleştirilmesi, yeni Türk harfleri, ölçü ve takvim düzenlemeleri, kadınların siyasî hakları, üniversite reformu ve ekonomik kurumlaşma gibi geniş çaplı dönüşümler hayata geçirildi.</p></li>
+      <li><time>1934</time><h3>Atatürk soyadı</h3><p>Soyadı Kanunu'nun ardından Türkiye Büyük Millet Meclisi tarafından Mustafa Kemal'e “Atatürk” soyadı verildi.</p></li>
+      <li><time>10 Kasım 1938</time><h3>Dolmabahçe Sarayı</h3><p>İstanbul'da Dolmabahçe Sarayı'nda hayatını kaybetti. 1953'ten bu yana naaşı Ankara'daki Anıtkabir'de bulunmaktadır.</p></li>
+    </ol>
+  </article>
+  <article id="dusunce" data-baslik="Düşünceleri">
+    <h3>Millî egemenlik anlayışı</h3><p>Atatürk'ün siyasî düşüncesinin temelinde, devlet yönetiminin meşruiyetinin hanedan veya kişisel iktidardan değil millet iradesinden gelmesi gerektiği fikri bulunur. “Egemenlik kayıtsız şartsız milletindir” ilkesi bu anlayışın en kısa ifadesidir. TBMM'nin açılması, Cumhuriyetin ilanı ve saltanatın kaldırılması bu dönüşümün kurumsal adımlarıdır.</p>
+    <h3>Eğitim, bilim ve akıl</h3><p>Atatürk, çağdaşlaşmanın kalıcı olabilmesi için eğitimin merkezî önem taşıdığına inanıyordu. Tevhid-i Tedrisat Kanunu ile eğitim sistemi birleştirildi. Yeni Türk harflerinin kabulüyle okuryazarlığın yaygınlaştırılması hedeflendi. Üniversite reformları, yurt dışından bilim insanlarının Türkiye'ye davet edilmesi ve modern akademik kurumların güçlendirilmesi bu yaklaşımın devamıydı.</p>
+    <h3>Hukuk ve toplumsal dönüşüm</h3><p>1920'ler ve 1930'larda şer'i ve çok hukuklu yapıdan laik hukuk sistemine geçiş yönünde kapsamlı değişiklikler yapıldı. Türk Medeni Kanunu'nun kabulü; evlilik, boşanma, miras ve aile hukuku alanlarında önemli dönüşümler yarattı. Kadınların belediye seçimlerinden başlayarak milletvekili seçme ve seçilme hakkına uzanan siyasî hakları genişletildi.</p>
+    <h3>Ekonomi ve devletin yeniden kuruluşu</h3><p>Cumhuriyetin ilk yıllarında ekonomik bağımsızlık, siyasî bağımsızlığın tamamlayıcısı olarak görüldü. İzmir İktisat Kongresi, millî bankacılık girişimleri, demiryollarının geliştirilmesi ve 1930'larda uygulanan devletçilik politikaları; sanayileşme ve altyapı yatırımlarının hızlandırılmasını amaçladı.</p>
+    <h3>Dış politika</h3><p>Atatürk döneminin dış politikası, bağımsızlık ve karşılıklı egemenliğe saygı ilkeleri etrafında şekillendi. Balkan Antantı ve Sadabat Paktı gibi bölgesel iş birliği girişimleriyle barışçı denge siyaseti izlendi. Montrö Boğazlar Sözleşmesi ile Türkiye'nin Boğazlar üzerindeki egemenliği güçlendirildi. Hatay meselesi ise Atatürk'ün son döneminin en önemli diplomatik gündemlerinden biri oldu.</p>
+    <h3>Kültür, tarih ve dil</h3><p>Türk Tarih Kurumu ve Türk Dil Kurumu'nun kurulması, ulusal kimliğin tarihsel ve kültürel temellerini araştırma isteğinin sonucuydu. Atatürk; sanat, müzik, tiyatro, arkeoloji ve müzeciliği modern toplumun ayrılmaz parçaları olarak görüyordu. Cumhuriyet kültür politikası yalnızca siyasî değil, aynı zamanda toplumsal ve kültürel bir yeniden yapılanmayı hedefliyordu.</p>
+    <h3>Kişisel çalışma disiplini</h3><p>Yakın çevresinin anıları, Atatürk'ün yoğun okuma alışkanlığına, uzun çalışma saatlerine ve meseleleri farklı uzmanlarla tartışma eğilimine dikkat çeker. Askerî tarih, siyaset, hukuk, ekonomi, sosyoloji, dil ve tarih gibi çok farklı alanlarda kitaplar okudu; çeşitli kitaplara el yazısıyla notlar düştü.</p>
+    <h3>Mirası</h3><p>Atatürk'ün bıraktığı en kalıcı miras, Türkiye Cumhuriyeti'nin kurumsal temelleri ve modernleşme yönelimidir. Onun fikirleri ve uygulamaları bugün de tarih, siyaset, toplum ve kültür alanlarında tartışılmaya ve araştırılmaya devam eder. Türkiye'deki kamusal hafızada bağımsızlık mücadelesinin ve Cumhuriyetin kuruluşunun merkezi figürüdür.</p>
+  </article>
+  <article id="hitabe" data-baslik="Gençliğe Hitabe">
+        <p>Ey Türk gençliği! Birinci vazifen, Türk istiklâlini, Türk Cumhuriyetini, ilelebet muhafaza ve müdafaa etmektir.</p>
+        <p>Mevcudiyetinin ve istikbalinin yegâne temeli budur. Bu temel, senin en kıymetli hazinendir. İstikbalde dahi, seni bu hazineden mahrum etmek isteyecek, dâhilî ve haricî bedhahların olacaktır. Bir gün, istiklâl ve Cumhuriyeti müdafaa mecburiyetine düşersen, vazifeye atılmak için, içinde bulunacağın vaziyetin imkân ve şeraitini düşünmeyeceksin! Bu imkân ve şerait, çok namüsait bir mahiyette tezahür edebilir. İstiklâl ve Cumhuriyetine kastedecek düşmanlar, bütün dünyada emsali görülmemiş bir galibiyetin mümessili olabilirler. Cebren ve hile ile aziz vatanın bütün kaleleri zapt edilmiş, bütün tersanelerine girilmiş, bütün orduları dağıtılmış ve memleketin her köşesi bilfiil işgal edilmiş olabilir.</p>
+        <p>Bütün bu şeraitten daha elîm ve daha vahim olmak üzere, memleketin dâhilinde iktidara sahip olanlar gaflet ve dalâlet ve hattâ hıyanet içinde bulunabilirler. Hattâ bu iktidar sahipleri şahsî menfaatlerini, müstevlîlerin siyasî emelleriyle tevhit edebilirler. Millet, fakr ü zaruret içinde harap ve bîtap düşmüş olabilir.</p>
+        <p>Ey Türk istikbalinin evlâdı! İşte, bu ahval ve şerait içinde dahi, vazifen; Türk istiklâl ve Cumhuriyetini kurtarmaktır! Muhtaç olduğun kudret, damarlarındaki asil kanda mevcuttur!</p>
+  </article>
+  <article id="mars" class="verse" data-baslik="İstiklal Marşı">
+        <p class="by">Mehmet Âkif Ersoy</p>
+        <p>Korkma, sönmez bu şafaklarda yüzen al sancak;<br>Sönmeden yurdumun üstünde tüten en son ocak.<br>O benim milletimin yıldızıdır, parlayacak;<br>O benimdir, o benim milletimindir ancak.</p>
+        <p>Çatma, kurban olayım çehreni ey nazlı hilâl!<br>Kahraman ırkıma bir gül! Ne bu şiddet bu celâl?<br>Sana olmaz dökülen kanlarımız sonra helâl,<br>Hakkıdır, Hakk'a tapan, milletimin istiklâl.</p>
+        <p>Ben ezelden beridir hür yaşadım, hür yaşarım.<br>Hangi çılgın bana zincir vuracakmış? Şaşarım!<br>Kükremiş sel gibiyim; bendimi çiğner, aşarım;<br>Yırtarım dağları, enginlere sığmam, taşarım.</p>
+        <p>Garb'ın âfâkını sarmışsa çelik zırhlı duvar;<br>Benim iman dolu göğsüm gibi serhaddim var.<br>Ulusun, korkma! Nasıl böyle bir imanı boğar,<br>“Medeniyet!” dediğin tek dişi kalmış canavar?</p>
+        <p>Arkadaş! Yurduma alçakları uğratma sakın;<br>Siper et gövdeni, dursun bu hayâsızca akın.<br>Doğacaktır sana va'dettiği günler Hakk'ın;<br>Kim bilir, belki yarın, belki yarından da yakın.</p>
+        <p>Bastığın yerleri “toprak!” diyerek geçme, tanı!<br>Düşün altındaki binlerce kefensiz yatanı.<br>Sen şehîd oğlusun, incitme, yazıktır atanı;<br>Verme, dünyaları alsan da, bu cennet vatanı.</p>
+        <p>Kim bu cennet vatanın uğruna olmaz ki fedâ?<br>Şühedâ fışkıracak, toprağı sıksan şühedâ!<br>Cânı, cânânı, bütün varımı alsın da Hudâ,<br>Etmesin tek vatanımdan beni dünyada cüdâ.</p>
+        <p>Ruhumun senden, İlâhî, şudur ancak emeli:<br>Değmesin ma'bedimin göğsüne nâ-mahrem eli!<br>Bu ezanlar-ki şehâdetleri dinin temeli-<br>Ebedî yurdumun üstünde benim inlemeli.</p>
+        <p>O zaman vecd ile bin secde eder-varsa-taşım;<br>Her cerîhamdan, İlâhî, boşanıp kanlı yaşım,<br>Fışkırır rûh-i mücerred gibi yerden na'şım;<br>O zaman yükselerek Arş'a değer, belki başım.</p>
+        <p>Dalgalan sen de şafaklar gibi ey şanlı hilâl!<br>Olsun artık dökülen kanlarımın hepsi helâl.<br>Ebediyen sana yok, ırkıma yok izmihlâl:<br>Hakkıdır, hür yaşamış, bayrağımın hürriyet;<br>Hakkıdır, Hakk'a tapan, milletimin istiklâl!</p>
+  </article>
 </dialog>
-<script src="panels.js"></script>
-<script src="settings.js"></script>
-<script src="app.js"></script>
-<script type="module" src="window.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>

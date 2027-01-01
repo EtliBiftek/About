@@ -1,5 +1,5 @@
 {
-  "crosshair": "CSmGYnMGDsvnmpOy96m4LuwLeQnyBCPhpa88Rz6KGHvirA",
+  "crosshair": "CSHjSAmRWGfxPEdSkFwJ2icpQhGTNRfxdGF6dXsfxtqpzA",
   "launch": "-console -nojoy -threads 7 -mainthreadpriority 2 +fps_max 0 -high",
   "groups": [
     [
@@ -77,7 +77,7 @@
         ],
         [
           "Multisampling Anti-Aliasing Mode",
-          "8x MSAA"
+          "4x MSAA"
         ],
         [
           "Global Shadow Quality",
